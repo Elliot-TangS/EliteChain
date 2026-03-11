@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-coral-500: #F4A261;
+  --color-brand-coral-600: #E76F51;
+  
+  --color-card-warm: #FFF8F2;
+  --color-card-warm-dark: #FEF0E4;
+
+  --color-text-dark: #1A1A1A;
+  --color-text-gray: #6B7280;
+
+  --color-subject-economics: #F97316;
+  --color-subject-history: #EF4444;
+  --color-subject-sociology: #D946EF;
+  --color-subject-biology: #22C55E;
+
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #1A1A1A;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

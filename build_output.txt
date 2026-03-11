@@ -1,0 +1,22 @@
+
+> temp-app@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 2.7s
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/quiz/QuizModal.tsx:107:15
+Type error: Cannot find name 'setSelectedId'.
+
+  105 |               setTimeLeft(20);
+  106 |               setScore(0);
+> 107 |               setSelectedId(null);
+      |               ^
+  108 |             }}
+  109 |             className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-8 py-4 rounded-full font-bold transition-all text-lg"
+  110 |           >
+Next.js build worker exited with code: 1 and signal: null

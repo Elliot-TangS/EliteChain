@@ -1,0 +1,38 @@
+
+> temp-app@0.1.0 lint
+> eslint
+
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\api\generate\route.ts
+  53:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\api\upload\route.ts
+  32:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\api\user\kys\route.ts
+  28:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  55:12  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\auth\login\page.tsx
+  4:10  warning  'useRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\learn\[id]\page.tsx
+  21:45  warning  '_params' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\app\upload\page.tsx
+  16:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\haiwe\Desktop\Learn your way\src\components\landing\TopNav.tsx
+  7:26  warning  'UserIcon' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\components\quiz\QuizModal.tsx
+  13:60  warning  '_chapterTitle' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\haiwe\Desktop\Learn your way\src\components\upload\PDFUploader.tsx
+  107:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\haiwe\Desktop\Learn your way\src\middleware.ts
+  18:48  warning  'options' is defined but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 11 problems (2 errors, 9 warnings)
+

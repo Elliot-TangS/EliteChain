@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next:*)",
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "WebSearch",
+      "Bash(npx tsc:*)",
+      "WebFetch(domain:ai.google.dev)",
+      "Bash(npm run:*)",
+      "WebFetch(domain:learnyourway.withgoogle.com)",
+      "Bash(npx:*)",
+      "Bash(uipro init:*)",
+      "Bash(python3:*)"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useMemo, use } from "react";
+import { LearnThemeProvider } from "@/lib/learn-theme";
 import TopNavTabs, { TabType } from "@/components/learn/TopNavTabs";
 import Sidebar, { SidebarSection } from "@/components/learn/Sidebar";
 import ImmersiveText from "@/components/learn/ImmersiveText";
@@ -19,6 +20,7 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
   const [activeTab, setActiveTab] = useState<TabType>("text");
   const [isQuizOpen, setIsQuizOpen] = useState(false);
   const [activeQuiz, setActiveQuiz] = useState<QuizSet | null>(null);
+  const [activeQuizSectionId, setActiveQuizSectionId] = useState<string>("");
   const [content, setContent] = useState<ImmersiveContent | null>(null);
   const [loadingState, setLoadingState] = useState<"loading" | "loaded" | "error">("loading");
   const [generatingChapters, setGeneratingChapters] = useState<Set<number>>(new Set());
@@ -33,6 +35,19 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
 
   // Chapters data for slides/audio generation
   const [chaptersData, setChaptersData] = useState<{ index: number; title: string; text: string }[] | null>(null);
+
+  // Restore completed pages from DB on mount
+  useEffect(() => {
+    if (pdfId === "demo") return;
+    fetch(`/api/progress/${pdfId}`)
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.completedPages?.length) {
+          setCompletedPages(new Set(data.completedPages));
+        }
+      })
+      .catch(() => {});
+  }, [pdfId]);
 
   // Load chapters from sessionStorage
   useEffect(() => {
@@ -86,13 +101,14 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
     });
   }, [content, placeholderChapters]);
 
-  // Set initial active page when sidebar sections change
+  // Set initial active page — jump to first uncompleted page if progress was restored
   useEffect(() => {
     const allPages = sidebarSections.flatMap((s) => s.pages);
     if (allPages.length > 0 && !activePageId) {
-      setActivePageId(allPages[0].id);
+      const firstUncompleted = allPages.find((p) => !completedPages.has(p.id));
+      setActivePageId(firstUncompleted?.id || allPages[0].id);
     }
-  }, [sidebarSections, activePageId]);
+  }, [sidebarSections, activePageId, completedPages]);
 
   // Load content from API or fall back to mock
   const loadContent = useCallback(async () => {
@@ -215,12 +231,26 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
     return () => { clearInterval(interval); clearTimeout(timeout); };
   }, []);
 
+  // Persist page completion to DB (fire-and-forget)
+  const savePageProgress = useCallback((pageId: string) => {
+    if (pdfId === "demo") return;
+    // Find which section this page belongs to
+    const section = sidebarSections.find((s) => s.pages.some((p) => p.id === pageId));
+    const sectionId = section?.id || "unknown";
+    fetch("/api/progress/page", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pdfId, pageId, sectionId }),
+    }).catch(() => {});
+  }, [pdfId, sidebarSections]);
+
   const handleGateComplete = (pageId: string) => {
     setCompletedPages((prev) => {
       const next = new Set(prev);
       next.add(pageId);
       return next;
     });
+    savePageProgress(pageId);
   };
 
   const handleNextPage = () => {
@@ -233,6 +263,7 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
       next.add(activePageId);
       return next;
     });
+    savePageProgress(activePageId);
 
     if (currentIndex >= 0 && currentIndex < allPages.length - 1) {
       setActivePageId(allPages[currentIndex + 1].id);
@@ -253,6 +284,7 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
           const section = content?.sections[i];
           if (section) {
             setActiveQuiz(section.end_quiz);
+            setActiveQuizSectionId(sidebarSections[i].id);
             setIsQuizOpen(true);
           }
           break;
@@ -288,13 +320,13 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
   const renderContent = () => {
     switch (activeTab) {
       case "source":
-        return <SourceView />;
+        return <SourceView pdfId={pdfId} />;
       case "text": {
         if (loadingState === "loading") {
           return (
             <div className="w-full max-w-3xl mx-auto px-6 py-16 flex flex-col items-center gap-4">
-              <Loader2 className="w-8 h-8 text-brand-coral-500 animate-spin" />
-              <p className="text-text-gray font-medium">Loading your learning experience...</p>
+              <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--l-text3)" }} />
+              <p className="font-medium" style={{ color: "var(--l-text3)" }}>Loading your learning experience...</p>
             </div>
           );
         }
@@ -311,31 +343,31 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
           return (
             <div className="w-full max-w-3xl mx-auto px-6 py-16">
               <div className="space-y-6 animate-pulse">
-                <div className="h-8 bg-gray-100 rounded-lg w-3/4" />
-                <div className="bg-orange-50/50 rounded-xl p-5 border border-orange-100">
-                  <div className="h-4 bg-orange-100 rounded w-1/3 mb-3" />
+                <div className="h-8 bg-white/[0.04] rounded-lg w-3/4" />
+                <div className="bg-white/[0.03] rounded-xl p-5 border border-white/[0.06]">
+                  <div className="h-4 bg-white/[0.04] rounded w-1/3 mb-3" />
                   <div className="space-y-2">
-                    <div className="h-3 bg-orange-100 rounded w-full" />
-                    <div className="h-3 bg-orange-100 rounded w-5/6" />
+                    <div className="h-3 bg-white/[0.04] rounded w-full" />
+                    <div className="h-3 bg-white/[0.04] rounded w-5/6" />
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <div className="h-4 bg-gray-100 rounded w-full" />
-                  <div className="h-4 bg-gray-100 rounded w-5/6" />
-                  <div className="h-4 bg-gray-100 rounded w-4/5" />
+                  <div className="h-4 bg-white/[0.04] rounded w-full" />
+                  <div className="h-4 bg-white/[0.04] rounded w-5/6" />
+                  <div className="h-4 bg-white/[0.04] rounded w-4/5" />
                 </div>
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                  <div className="h-4 bg-gray-100 rounded w-2/3 mb-3" />
+                <div className="bg-white/[0.03] rounded-2xl p-6 border border-white/[0.06]">
+                  <div className="h-4 bg-white/[0.04] rounded w-2/3 mb-3" />
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="h-24 bg-gray-100 rounded-xl" />
-                    <div className="h-24 bg-gray-100 rounded-xl" />
-                    <div className="h-24 bg-gray-100 rounded-xl" />
+                    <div className="h-24 bg-white/[0.04] rounded-xl" />
+                    <div className="h-24 bg-white/[0.04] rounded-xl" />
+                    <div className="h-24 bg-white/[0.04] rounded-xl" />
                   </div>
                 </div>
               </div>
-              <p className="text-center text-brand-coral-500 font-medium mt-8 flex items-center justify-center gap-2">
+              <p className="text-center text-indigo-400 font-medium mt-8 flex items-center justify-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin" />
-                AI is creating this chapter for you...
+                Generating this chapter...
               </p>
             </div>
           );
@@ -354,29 +386,30 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
               if (section) {
                 return (
                   <div className="w-full max-w-3xl mx-auto px-6 py-16 text-center">
-                    <div className="bg-gradient-to-br from-brand-coral-500 to-orange-600 rounded-2xl p-8 text-white shadow-lg">
-                      <h3 className="text-2xl font-bold mb-2">
-                        🎮 {section.end_quiz.title}
+                    <div className="rounded-2xl p-8" style={{ background: "var(--l-concept-bg)", border: "1px solid var(--l-concept-border)" }}>
+                      <h3 className="text-2xl font-bold mb-2" style={{ color: "var(--l-text)" }}>
+                        {section.end_quiz.title}
                       </h3>
-                      <p className="text-white/80 mb-1">
-                        You&apos;ve finished this section!
+                      <p className="mb-1" style={{ color: "var(--l-text2)" }}>
+                        You&apos;ve finished this section.
                       </p>
-                      <p className="text-white/80 mb-6">
+                      <p className="mb-6" style={{ color: "var(--l-text2)" }}>
                         Test your understanding with a quick quiz.
                       </p>
-                      <div className="flex items-center justify-center gap-6 text-sm font-medium text-white/70 mb-6">
-                        <span>📝 {section.end_quiz.questions.length} questions</span>
-                        <span>⏱️ ~2 min</span>
-                        <span>🏆 Up to {section.end_quiz.questions.reduce((sum, q) => sum + q.points, 0)} pts</span>
+                      <div className="flex items-center justify-center gap-6 text-sm font-medium mb-6" style={{ color: "var(--l-text3)" }}>
+                        <span>{section.end_quiz.questions.length} questions</span>
+                        <span>~2 min</span>
+                        <span>Up to {section.end_quiz.questions.reduce((sum, q) => sum + q.points, 0)} pts</span>
                       </div>
                       <button
                         onClick={() => {
                           setActiveQuiz(section.end_quiz);
+                          setActiveQuizSectionId(sidebarSections[sIdx].id);
                           setIsQuizOpen(true);
                         }}
-                        className="bg-white text-brand-coral-600 font-bold px-8 py-3.5 rounded-full hover:bg-gray-100 transition-all shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95"
+                        className="bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-medium px-8 py-3.5 rounded-full hover:shadow-[0_0_30px_rgba(99,102,241,0.3)] transition-all active:scale-95"
                       >
-                        Start Challenge 🚀
+                        Start Quiz
                       </button>
                     </div>
                   </div>
@@ -427,7 +460,8 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
   };
 
   return (
-    <main className="h-screen w-full bg-white flex flex-col font-sans overflow-hidden">
+    <LearnThemeProvider>
+    <main className="h-screen w-full flex flex-col font-sans overflow-hidden" style={{ background: "var(--l-bg)" }}>
       <TopNavTabs activeTab={activeTab} setActiveTab={setActiveTab} documentTitle={content?.title} />
 
       <div className="flex-1 flex overflow-hidden">
@@ -441,17 +475,17 @@ export default function LearnPage({ params }: { params: Promise<{ id: string }> 
         )}
 
         <section
-          className={`flex-1 relative overflow-y-auto ${
-            activeTab === "mindmap" ? "p-0" : "bg-white"
-          }`}
+          className="flex-1 relative overflow-y-auto"
+          style={{ background: activeTab === "mindmap" ? undefined : "var(--l-bg)" }}
         >
           {renderContent()}
         </section>
       </div>
 
       {isQuizOpen && activeQuiz && (
-        <QuizModal quiz={activeQuiz} onClose={handleQuizClose} />
+        <QuizModal quiz={activeQuiz} pdfId={pdfId} sectionId={activeQuizSectionId} onClose={handleQuizClose} />
       )}
     </main>
+    </LearnThemeProvider>
   );
 }

@@ -8,45 +8,27 @@ interface CalloutProps {
   text: string;
 }
 
-const CALLOUT_CONFIG = {
-  tip: {
-    emoji: "💡",
-    label: "Tip",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
-    labelColor: "text-blue-700",
-    textColor: "text-blue-900",
-  },
-  warning: {
-    emoji: "⚠️",
-    label: "Heads Up",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
-    labelColor: "text-amber-700",
-    textColor: "text-amber-900",
-  },
-  fun_fact: {
-    emoji: "🤯",
-    label: "Fun Fact",
-    bg: "bg-purple-50",
-    border: "border-purple-200",
-    labelColor: "text-purple-700",
-    textColor: "text-purple-900",
-  },
+const CALLOUT_VARS: Record<string, { emoji: string; label: string; bgVar: string; borderVar: string; labelVar: string; textVar: string }> = {
+  tip: { emoji: "💡", label: "Tip", bgVar: "--l-tip-bg", borderVar: "--l-tip-border", labelVar: "--l-tip-label", textVar: "--l-tip-text" },
+  warning: { emoji: "⚠️", label: "Heads Up", bgVar: "--l-warn-bg", borderVar: "--l-warn-border", labelVar: "--l-warn-label", textVar: "--l-warn-text" },
+  fun_fact: { emoji: "🤯", label: "Fun Fact", bgVar: "--l-fun-bg", borderVar: "--l-fun-border", labelVar: "--l-fun-label", textVar: "--l-fun-text" },
 };
 
 export default function Callout({ style, text }: CalloutProps) {
-  const cfg = CALLOUT_CONFIG[style];
+  const cfg = CALLOUT_VARS[style];
 
   return (
-    <div className={`my-6 ${cfg.bg} ${cfg.border} border rounded-xl p-5`}>
+    <div
+      className="my-6 rounded-xl p-5 transition-colors duration-300"
+      style={{ background: `var(${cfg.bgVar})`, border: `1px solid var(${cfg.borderVar})` }}
+    >
       <div className="flex items-center gap-2 mb-2">
         <span className="text-lg">{cfg.emoji}</span>
-        <span className={`text-xs font-bold uppercase tracking-wider ${cfg.labelColor}`}>
+        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: `var(${cfg.labelVar})` }}>
           {cfg.label}
         </span>
       </div>
-      <p className={`text-[15px] leading-relaxed ${cfg.textColor}`}>
+      <p className="text-[15px] leading-relaxed" style={{ color: `var(${cfg.textVar})` }}>
         {parseInlineFormatting(text)}
       </p>
     </div>

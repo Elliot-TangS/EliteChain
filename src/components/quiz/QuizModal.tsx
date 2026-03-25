@@ -7,6 +7,8 @@ import type { QuizSet, QuizQuestion } from "@/types/immersive-content";
 
 interface QuizModalProps {
   quiz: QuizSet;
+  pdfId?: string;
+  sectionId?: string;
   onClose: () => void;
 }
 
@@ -18,9 +20,15 @@ interface QuizResult {
   correct: boolean;
   timeTaken: number;
   pointsEarned: number;
+  selectedAnswer: number;
+  questionText: string;
+  questionType: string;
+  correctAnswer: string;
+  userAnswer: string;
+  explanation: string;
 }
 
-export default function QuizModal({ quiz, onClose }: QuizModalProps) {
+export default function QuizModal({ quiz, pdfId, sectionId, onClose }: QuizModalProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "results">("playing");
   const [timeLeft, setTimeLeft] = useState(0);
@@ -31,12 +39,31 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [startTime, setStartTime] = useState(Date.now());
 
-  const currentQ = quiz.questions[currentIndex];
-  const totalQuestions = quiz.questions.length;
+  const questions = quiz?.questions ?? [];
+  const totalQuestions = questions.length;
+  const currentQ = questions[currentIndex];
+
+  // Guard: no valid questions
+  if (!currentQ && status !== "results") {
+    return (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center font-sans" style={{ background: "var(--l-bg)" }}>
+        <div className="text-center">
+          <p className="text-lg mb-4" style={{ color: "var(--l-text2)" }}>No quiz questions available yet.</p>
+          <button
+            onClick={onClose}
+            className="px-6 py-3 rounded-full font-medium transition-all"
+            style={{ background: "var(--l-text)", color: "var(--l-bg)" }}
+          >
+            Go Back
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // Initialize timer for current question
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || !currentQ) return;
     const limit = currentQ.type === "multiple_choice" ? currentQ.time_limit : 20;
     setTimeLeft(limit);
     setStartTime(Date.now());
@@ -93,9 +120,31 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
       setStatus("wrong");
     }
 
+    // Build correct/user answer strings
+    let correctAnswerStr = "";
+    let userAnswerStr = "";
+    if (currentQ.type === "multiple_choice") {
+      correctAnswerStr = currentQ.options[currentQ.correct];
+      userAnswerStr = answerIndex >= 0 ? currentQ.options[answerIndex] : "(timed out)";
+    } else if (currentQ.type === "true_false") {
+      correctAnswerStr = currentQ.correct ? "True" : "False";
+      userAnswerStr = answerIndex === 0 ? "True" : answerIndex === 1 ? "False" : "(timed out)";
+    }
+
     setResults((prev) => [
       ...prev,
-      { questionIndex: currentIndex, correct: isCorrect, timeTaken, pointsEarned },
+      {
+        questionIndex: currentIndex,
+        correct: isCorrect,
+        timeTaken,
+        pointsEarned,
+        selectedAnswer: answerIndex,
+        questionText: currentQ.question,
+        questionType: currentQ.type,
+        correctAnswer: correctAnswerStr,
+        userAnswer: userAnswerStr,
+        explanation: currentQ.explanation,
+      },
     ]);
 
     // Auto-advance after feedback
@@ -122,8 +171,34 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
     setSelectedAnswer(null);
   };
 
+  // Submit quiz results to API when quiz completes
+  useEffect(() => {
+    if (status !== "results" || !pdfId || !sectionId) return;
+    const correctCount = results.filter((r) => r.correct).length;
+    const percentage = Math.round((correctCount / totalQuestions) * 100);
+    const totalTime = results.reduce((sum, r) => sum + r.timeTaken, 0);
+
+    fetch("/api/quiz/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        pdfId,
+        sectionId,
+        quizTitle: quiz.title,
+        totalQuestions,
+        correctCount,
+        scorePercentage: percentage,
+        totalPoints,
+        maxStreak,
+        timeSpent: Math.round(totalTime),
+        answers: results,
+      }),
+    }).catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
   // Timer percentage for the bar
-  const maxTime = currentQ.type === "multiple_choice" ? currentQ.time_limit : 20;
+  const maxTime = currentQ?.type === "multiple_choice" ? currentQ.time_limit : 20;
   const timerPercent = (timeLeft / maxTime) * 100;
 
   // ====================== RESULTS SCREEN ======================
@@ -133,58 +208,59 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
     const fastestTime = Math.min(...results.filter((r) => r.correct).map((r) => r.timeTaken), 999);
 
     return (
-      <div className="fixed inset-0 z-[100] bg-gradient-to-b from-[#1a1127] to-[#2d1b4e] flex items-center justify-center font-sans">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center font-sans" style={{ background: "var(--l-bg)" }}>
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           className="w-full max-w-lg mx-4 text-center"
         >
-          <h2 className="text-3xl font-bold text-white mb-2">🏆 Quiz Complete!</h2>
+          <h2 className="text-3xl font-bold mb-2" style={{ color: "var(--l-text)" }}>Quiz Complete</h2>
 
           {/* Score circle */}
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.3, type: "spring" }}
-            className="w-32 h-32 mx-auto my-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex flex-col items-center justify-center shadow-xl"
+            className="w-32 h-32 mx-auto my-6 rounded-full flex flex-col items-center justify-center"
+            style={{ background: "linear-gradient(135deg, var(--l-selected-text), var(--l-accent2-solid))" }}
           >
-            <span className="text-4xl font-bold text-white">{correctCount}/{totalQuestions}</span>
-            <span className="text-sm font-medium text-white/80">{percentage}%</span>
+            <span className="text-4xl font-bold" style={{ color: "#fff" }}>{correctCount}/{totalQuestions}</span>
+            <span className="text-sm font-medium" style={{ color: "rgba(255,255,255,0.8)" }}>{percentage}%</span>
           </motion.div>
 
           {/* Stats */}
           <div className="grid grid-cols-2 gap-3 mb-6">
-            <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-              <p className="text-2xl font-bold text-amber-400">⭐ {totalPoints}</p>
-              <p className="text-xs text-white/60">Total Points</p>
+            <div className="backdrop-blur rounded-xl p-3" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--l-selected-text)" }}>⭐ {totalPoints}</p>
+              <p className="text-xs" style={{ color: "var(--l-text2)" }}>Total Points</p>
             </div>
-            <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-              <p className="text-2xl font-bold text-orange-400">🔥 {maxStreak}</p>
-              <p className="text-xs text-white/60">Best Streak</p>
+            <div className="backdrop-blur rounded-xl p-3" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--l-accent2-text)" }}>🔥 {maxStreak}</p>
+              <p className="text-xs" style={{ color: "var(--l-text2)" }}>Best Streak</p>
             </div>
-            <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-              <p className="text-2xl font-bold text-cyan-400">⏱️ {fastestTime < 999 ? `${fastestTime.toFixed(1)}s` : "-"}</p>
-              <p className="text-xs text-white/60">Fastest Answer</p>
+            <div className="backdrop-blur rounded-xl p-3" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--l-accent-text)" }}>⏱️ {fastestTime < 999 ? `${fastestTime.toFixed(1)}s` : "-"}</p>
+              <p className="text-xs" style={{ color: "var(--l-text2)" }}>Fastest Answer</p>
             </div>
-            <div className="bg-white/10 backdrop-blur rounded-xl p-3">
-              <p className="text-2xl font-bold text-emerald-400">📊 {percentage}%</p>
-              <p className="text-xs text-white/60">Accuracy</p>
+            <div className="backdrop-blur rounded-xl p-3" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+              <p className="text-2xl font-bold" style={{ color: "var(--l-correct-text)" }}>📊 {percentage}%</p>
+              <p className="text-xs" style={{ color: "var(--l-text2)" }}>Accuracy</p>
             </div>
           </div>
 
           {/* Per-question review */}
-          <div className="bg-white/5 rounded-xl p-4 mb-6 text-left max-h-40 overflow-y-auto">
+          <div className="rounded-xl p-4 mb-6 text-left max-h-40 overflow-y-auto" style={{ background: "var(--l-game-bg)", border: "1px solid var(--l-border-strong)" }}>
             {results.map((r, i) => {
               const q = quiz.questions[i];
               return (
-                <div key={i} className="flex items-center gap-3 py-2 border-b border-white/5 last:border-0">
-                  <span className={`text-sm ${r.correct ? "text-emerald-400" : "text-red-400"}`}>
+                <div key={i} className="flex items-center gap-3 py-2 last:border-0" style={{ borderBottom: "1px solid var(--l-border)" }}>
+                  <span className="text-sm" style={{ color: r.correct ? "var(--l-correct-text)" : "var(--l-wrong-text)" }}>
                     {r.correct ? "✅" : "❌"}
                   </span>
-                  <span className="text-sm text-white/80 flex-1 truncate">
+                  <span className="text-sm flex-1 truncate" style={{ color: "var(--l-text)" }}>
                     Q{i + 1}: {q.question.slice(0, 50)}...
                   </span>
-                  <span className="text-xs text-white/50">
+                  <span className="text-xs" style={{ color: "var(--l-text3)" }}>
                     {r.correct ? `+${r.pointsEarned}` : "+0"} · {r.timeTaken.toFixed(1)}s
                   </span>
                 </div>
@@ -196,15 +272,17 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
           <div className="flex gap-3 justify-center">
             <button
               onClick={handleRetry}
-              className="px-6 py-3 rounded-full bg-white/10 text-white font-bold hover:bg-white/20 transition-all"
+              className="px-6 py-3 rounded-full font-medium transition-all"
+              style={{ background: "var(--l-bg-card)", color: "var(--l-text)", border: "1px solid var(--l-border-strong)" }}
             >
-              🔄 Retry
+              Retry
             </button>
             <button
               onClick={onClose}
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-brand-coral-500 to-orange-500 text-white font-bold hover:shadow-lg transition-all"
+              className="px-6 py-3 rounded-full font-medium transition-all"
+              style={{ background: "var(--l-text)", color: "var(--l-bg)" }}
             >
-              Continue ➡️
+              Continue
             </button>
           </div>
         </motion.div>
@@ -214,20 +292,21 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
 
   // ====================== PLAYING / FEEDBACK SCREEN ======================
   return (
-    <div className="fixed inset-0 z-[100] bg-gradient-to-b from-[#1a1127] to-[#2d1b4e] flex flex-col font-sans">
+    <div className="fixed inset-0 z-[100] flex flex-col font-sans" style={{ background: "var(--l-bg)" }}>
       {/* Top bar */}
       <div className="p-4 flex items-center justify-between">
-        <span className="text-white/60 text-sm font-bold">
+        <span className="text-sm font-bold" style={{ color: "var(--l-text2)" }}>
           Q{currentIndex + 1} / {totalQuestions}
         </span>
         <div className="flex items-center gap-4">
-          <span className="text-amber-400 font-bold text-sm">🏆 {totalPoints}</span>
+          <span className="font-bold text-sm" style={{ color: "var(--l-mastery-yellow)" }}>🏆 {totalPoints}</span>
           {streak > 0 && (
             <motion.span
               key={streak}
               initial={{ scale: 1.5 }}
               animate={{ scale: 1 }}
-              className="text-orange-400 font-bold text-sm"
+              className="font-bold text-sm"
+              style={{ color: "var(--l-wrong-text)" }}
             >
               🔥 {streak}
             </motion.span>
@@ -236,15 +315,15 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
       </div>
 
       {/* Timer bar */}
-      <div className="w-full h-2 bg-white/10 px-4">
+      <div className="w-full h-2 px-4" style={{ background: "var(--l-progress-track)" }}>
         <motion.div
-          className={`h-full rounded-full ${timerPercent > 30 ? "bg-brand-coral-500" : "bg-red-500"}`}
-          animate={{ width: `${timerPercent}%` }}
+          className="h-full rounded-full"
+          style={{ background: timerPercent > 60 ? "var(--l-correct-text)" : timerPercent > 30 ? "var(--l-mastery-yellow)" : "var(--l-wrong-text)", width: `${timerPercent}%` }}
           transition={{ duration: 0.3 }}
         />
       </div>
       <div className="text-center py-1">
-        <span className={`text-sm font-bold ${timeLeft <= 5 ? "text-red-400 animate-pulse" : "text-white/50"}`}>
+        <span className="text-sm font-bold" style={{ color: timeLeft <= 5 ? "var(--l-wrong-text)" : "var(--l-text3)" }}>
           ⏱️ {timeLeft}s
         </span>
       </div>
@@ -261,8 +340,8 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
               className="w-full max-w-xl"
             >
               {/* Question */}
-              <div className="bg-white/10 backdrop-blur rounded-2xl p-6 mb-8">
-                <h3 className="text-xl md:text-2xl font-bold text-white text-center leading-snug">
+              <div className="backdrop-blur rounded-2xl p-6 mb-8" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+                <h3 className="text-xl md:text-2xl font-bold text-center leading-snug" style={{ color: "var(--l-text)" }}>
                   {currentQ.question}
                 </h3>
               </div>
@@ -321,12 +400,12 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
               >
                 ✅
               </motion.div>
-              <h3 className="text-3xl font-bold text-emerald-400 mb-2">Nice!</h3>
-              <p className="text-amber-400 font-bold text-lg mb-3">
+              <h3 className="text-3xl font-bold mb-2" style={{ color: "var(--l-correct-text)" }}>Nice!</h3>
+              <p className="font-bold text-lg mb-3" style={{ color: "var(--l-mastery-yellow)" }}>
                 +{results[results.length - 1]?.pointsEarned || 0} points
                 {streak > 1 && <span className="ml-2">🔥 {streak} streak!</span>}
               </p>
-              <p className="text-white/60 text-sm max-w-md mx-auto">
+              <p className="text-sm max-w-md mx-auto" style={{ color: "var(--l-text2)" }}>
                 {currentQ.explanation}
               </p>
             </motion.div>
@@ -348,18 +427,18 @@ export default function QuizModal({ quiz, onClose }: QuizModalProps) {
               >
                 ❌
               </motion.div>
-              <h3 className="text-3xl font-bold text-red-400 mb-3">Almost!</h3>
+              <h3 className="text-3xl font-bold mb-3" style={{ color: "var(--l-wrong-text)" }}>Almost!</h3>
               {currentQ.type === "multiple_choice" && (
-                <p className="text-white/80 font-bold mb-2">
+                <p className="font-bold mb-2" style={{ color: "var(--l-text)" }}>
                   Correct answer: {currentQ.options[currentQ.correct]}
                 </p>
               )}
               {currentQ.type === "true_false" && (
-                <p className="text-white/80 font-bold mb-2">
+                <p className="font-bold mb-2" style={{ color: "var(--l-text)" }}>
                   Correct answer: {currentQ.correct ? "True" : "False"}
                 </p>
               )}
-              <p className="text-white/60 text-sm max-w-md mx-auto">
+              <p className="text-sm max-w-md mx-auto" style={{ color: "var(--l-text2)" }}>
                 {currentQ.explanation}
               </p>
             </motion.div>

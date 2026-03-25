@@ -337,76 +337,74 @@ export default function PDFUploader() {
     <div className="w-full flex flex-col gap-6">
       
       {uploadStatus === "idle" && (
-        <div 
-          className={`relative border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center transition-all bg-gray-50/50 cursor-pointer min-h-[300px]
-            ${isHovering ? "border-brand-coral-500 bg-orange-50/30" : "border-gray-300 hover:border-gray-400"}
+        <div
+          className={`relative border-2 border-dashed rounded-2xl p-12 flex flex-col items-center justify-center transition-all cursor-pointer
+            ${isHovering ? "border-indigo-400 bg-indigo-50/30" : ""}
           `}
+          style={isHovering ? undefined : { borderColor: "var(--a-border-dashed)", background: "var(--a-bg-card)" }}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           onClick={() => document.getElementById("pdf-upload")?.click()}
         >
-          <input 
-            type="file" 
-            id="pdf-upload" 
-            accept="application/pdf" 
-            className="hidden" 
+          <input
+            type="file"
+            id="pdf-upload"
+            accept="application/pdf"
+            className="hidden"
             onChange={handleFileInput}
           />
-          
-          <div className={`p-4 rounded-full mb-4 transition-colors ${isHovering ? "bg-orange-100 text-brand-coral-500" : "bg-gray-100 text-gray-400"}`}>
-            <Upload className="w-8 h-8" />
+
+          <div className={`p-3 rounded-xl mb-4 transition-colors ${isHovering ? "bg-indigo-100" : ""}`} style={isHovering ? undefined : { background: "var(--a-bg-el)" }}>
+            <Upload className={`w-6 h-6 ${isHovering ? "text-indigo-500" : ""}`} style={isHovering ? undefined : { color: "var(--a-text2)" }} />
           </div>
-          
-          <h3 className="text-xl font-semibold text-text-dark mb-2">
-            Drag & drop your PDF here
-          </h3>
-          <p className="text-text-gray mb-6">
-            Files up to 50MB are supported
+
+          <p className="text-sm font-medium mb-1" style={{ color: "var(--a-text)" }}>
+            Drop your PDF here
           </p>
-          
-          <span className="text-sm font-semibold text-brand-coral-600 px-6 py-2 rounded-full border border-brand-coral-200 bg-white shadow-sm">
-            or click to browse
-          </span>
+          <p className="text-xs" style={{ color: "var(--a-text2)" }}>
+            or click to browse — up to 50 MB
+          </p>
         </div>
       )}
 
       <AnimatePresence mode="popLayout">
         {uploadStatus !== "idle" && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="border border-gray-200 rounded-2xl p-6 bg-white min-h-[200px] flex flex-col justify-center"
+            className="rounded-2xl p-6 flex flex-col justify-center"
+            style={{ borderWidth: 1, borderStyle: "solid", borderColor: "var(--a-border)", background: "var(--a-bg-card)" }}
           >
-            <div className="flex items-center gap-4 mb-6">
-              <div className="bg-brand-card-warm p-3 rounded-xl border border-orange-100">
-                <FileText className="w-8 h-8 text-brand-coral-500" />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-xl" style={{ background: "var(--a-bg-el)" }}>
+                <FileText className="w-5 h-5" style={{ color: "var(--a-text2)" }} />
               </div>
               <div className="flex-1 overflow-hidden">
-                <h4 className="font-semibold text-text-dark truncate">
+                <h4 className="font-medium text-sm truncate" style={{ color: "var(--a-text)" }}>
                   {file?.name || "Document.pdf"}
                 </h4>
-                <p className="text-sm text-text-gray">
-                  {file ? (file.size / (1024 * 1024)).toFixed(2) : "0"} MB
+                <p className="text-xs" style={{ color: "var(--a-text2)" }}>
+                  {file ? (file.size / (1024 * 1024)).toFixed(1) : "0"} MB
                 </p>
               </div>
-              
+
               {uploadStatus === "success" && (
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                  <CheckCircle className="w-6 h-6 text-green-500" />
+                  <CheckCircle className="w-5 h-5 text-green-500" />
                 </motion.div>
               )}
             </div>
 
             {(uploadStatus === "extracting" || uploadStatus === "uploading") && (
               <div className="w-full">
-                <div className="flex justify-between text-sm font-medium mb-2">
-                  <span className="text-text-gray">{statusMessage}</span>
-                  <span className="text-brand-coral-600">{Math.round(progress)}%</span>
+                <div className="flex justify-between text-xs font-medium mb-2">
+                  <span style={{ color: "var(--a-text2)" }}>{statusMessage}</span>
+                  <span className="text-indigo-500">{Math.round(progress)}%</span>
                 </div>
-                <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
-                  <motion.div 
-                    className="bg-brand-coral-500 h-2.5 rounded-full"
+                <div className="w-full rounded-full h-1.5 overflow-hidden" style={{ background: "var(--a-bg-el)" }}>
+                  <motion.div
+                    className="bg-indigo-500 h-1.5 rounded-full"
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
                     transition={{ ease: "easeOut" }}
@@ -416,45 +414,42 @@ export default function PDFUploader() {
             )}
 
             {(uploadStatus === "uploaded" || uploadStatus === "processing" || uploadStatus === "generating" || uploadStatus === "success") && (
-              <div className="flex flex-col items-center justify-center py-4 bg-orange-50/50 rounded-xl border border-orange-100/50">
-                <div className="flex items-center gap-3">
+              <div className="flex flex-col items-center justify-center py-4 rounded-xl" style={{ background: "var(--a-bg-el)" }}>
+                <div className="flex items-center gap-2">
                   {uploadStatus !== "success" && (
-                    <Loader2 className="w-5 h-5 text-brand-coral-500 animate-spin" />
+                    <Loader2 className="w-4 h-4 text-indigo-500 animate-spin" />
                   )}
-                  <span className="font-medium text-brand-coral-600">
+                  <span className="font-medium text-sm" style={{ color: "var(--a-text)" }}>
                     {statusMessage || (
-                      uploadStatus === "uploaded" ? "Checking personal profile..." :
-                      uploadStatus === "generating" ? "AI is creating your content..." :
-                      uploadStatus === "processing" ? "Processing with AI..." : 
-                      "Ready to learn!"
+                      uploadStatus === "uploaded" ? "Checking profile..." :
+                      uploadStatus === "generating" ? "Generating content..." :
+                      uploadStatus === "processing" ? "Processing..." :
+                      "Ready!"
                     )}
                   </span>
                 </div>
                 {uploadStatus === "generating" && (
-                  <div className="mt-3 w-full max-w-[280px]">
-                    <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
-                      <motion.div 
-                        className="bg-brand-coral-500 h-1.5 rounded-full"
+                  <div className="mt-3 w-full max-w-[240px]">
+                    <div className="w-full rounded-full h-1 overflow-hidden" style={{ background: "var(--a-bg-card)" }}>
+                      <motion.div
+                        className="bg-indigo-500 h-1 rounded-full"
                         animate={{ width: `${progress}%` }}
                         transition={{ ease: "easeOut" }}
                       />
                     </div>
-                    <p className="text-xs text-text-gray mt-2 text-center">
-                      Extracting concepts, generating quizzes, and preparing interactive content...
-                    </p>
                   </div>
                 )}
               </div>
             )}
 
             {uploadStatus === "error" && uploadError && (
-              <div className="flex flex-col items-center justify-center p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm font-medium mt-4">
+              <div className="flex flex-col items-center p-4 bg-red-50 text-red-600 rounded-xl text-sm mt-2">
                 {uploadError}
-                <button 
+                <button
                   onClick={() => setUploadStatus("idle")}
-                  className="mt-3 underline text-red-500 hover:text-red-700"
+                  className="mt-2 text-xs underline text-red-500 hover:text-red-700"
                 >
-                  Try Again
+                  Try again
                 </button>
               </div>
             )}

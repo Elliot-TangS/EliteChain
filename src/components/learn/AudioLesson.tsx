@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Play, Pause, SkipBack, SkipForward, Loader2,
+  Play, Pause, SkipBack, SkipForward, Loader2, Volume2, VolumeX,
 } from "lucide-react";
 import type { SlidesNarrationContent, NarrationSegment } from "@/types/slides-narration";
 import type { AudioMeta } from "@/types/slides-narration";
@@ -33,6 +33,7 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [volume, setVolume] = useState(1);
   const [currentSlideAudioIdx, setCurrentSlideAudioIdx] = useState(-1);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -66,7 +67,18 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
   // Load content
   const loadContent = useCallback(async () => {
     if (pdfId === "demo") {
-      setSlidesContent(DEMO_CONTENT);
+      try {
+        const [slidesRes, audioRes] = await Promise.all([
+          fetch("/demo-audio/slides.json"),
+          fetch("/demo-audio/audio-meta.json"),
+        ]);
+        const slidesData = await slidesRes.json();
+        const audioData = await audioRes.json();
+        setSlidesContent(slidesData);
+        setAudioMeta(audioData);
+      } catch {
+        setSlidesContent(DEMO_CONTENT);
+      }
       setLoading(false);
       return;
     }
@@ -236,13 +248,47 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
     };
   }, [audioMeta, currentIdx, flatSegments]);
 
-  // Update speed
+  // Update speed and volume
   useEffect(() => {
-    if (audioRef.current) audioRef.current.playbackRate = speed;
-  }, [speed]);
+    if (audioRef.current) {
+      audioRef.current.playbackRate = speed;
+      audioRef.current.volume = volume;
+    }
+  }, [speed, volume]);
 
-  const skipBack = () => { setCurrentIdx((i) => Math.max(0, i - 1)); setCurrentSlideAudioIdx(-1); };
-  const skipForward = () => { setCurrentIdx((i) => Math.min(totalSegments - 1, i + 1)); setCurrentSlideAudioIdx(-1); };
+  const skipBack = () => {
+    const audio = audioRef.current;
+    if (audio && audio.src && !audio.paused) {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    } else {
+      // Fallback: skip ~15s worth of segments
+      let skipped = 0;
+      let newIdx = currentIdx;
+      while (newIdx > 0 && skipped < 15) {
+        newIdx--;
+        skipped += flatSegments[newIdx]?.segment.estimated_duration ?? 3;
+      }
+      setCurrentIdx(newIdx);
+      setCurrentSlideAudioIdx(-1);
+    }
+  };
+
+  const skipForward = () => {
+    const audio = audioRef.current;
+    if (audio && audio.src && !audio.paused) {
+      audio.currentTime = Math.min(audio.duration || 9999, audio.currentTime + 15);
+    } else {
+      // Fallback: skip ~15s worth of segments
+      let skipped = 0;
+      let newIdx = currentIdx;
+      while (newIdx < totalSegments - 1 && skipped < 15) {
+        skipped += flatSegments[newIdx]?.segment.estimated_duration ?? 3;
+        newIdx++;
+      }
+      setCurrentIdx(newIdx);
+      setCurrentSlideAudioIdx(-1);
+    }
+  };
   const togglePlay = () => setIsPlaying((p) => !p);
 
   const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -254,8 +300,8 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
   if (loading) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-        <Loader2 className="w-8 h-8 text-brand-coral-500 animate-spin" />
-        <p className="text-text-gray font-medium">Preparing audio lesson...</p>
+        <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--l-text4)" }} />
+        <p className="font-medium" style={{ color: "var(--l-text3)" }}>Preparing audio lesson...</p>
       </div>
     );
   }
@@ -266,7 +312,8 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
         <p className="text-red-500 font-medium">{error || "No content"}</p>
         <button
           onClick={() => { setLoading(true); setError(null); loadContent(); }}
-          className="px-4 py-2 bg-brand-coral-500 text-white rounded-lg text-sm font-semibold hover:bg-brand-coral-600"
+          className="px-4 py-2 rounded-lg text-sm font-medium"
+          style={{ background: "var(--l-bg-card-solid)", color: "var(--l-text)" }}
         >
           Try Again
         </button>
@@ -284,18 +331,18 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
   const progressPct = totalSec > 0 ? (elapsedSec / totalSec) * 100 : 0;
 
   return (
-    <div className="w-full h-full flex flex-col bg-gradient-to-b from-[#FFFAF5] to-[#FFF5EC]">
+    <div className="w-full h-full flex flex-col" style={{ background: "var(--l-bg)" }}>
       <audio ref={audioRef} preload="auto" />
 
       {/* Audio loading indicator */}
       {audioLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 bg-orange-50 border-b border-orange-100">
-          <Loader2 className="w-3 h-3 animate-spin text-brand-coral-500" />
-          <span className="text-xs text-brand-coral-500 font-medium">Generating voice audio...</span>
+        <div className="flex items-center justify-center gap-2 py-2 border-b" style={{ background: "color-mix(in srgb, #6366F1 8%, var(--l-bg))", borderColor: "color-mix(in srgb, #6366F1 15%, transparent)" }}>
+          <Loader2 className="w-3 h-3 animate-spin text-indigo-500" />
+          <span className="text-xs text-indigo-500 font-medium">Generating voice audio...</span>
         </div>
       )}
       {audioError && !audioLoading && (
-        <div className="flex items-center justify-center gap-2 py-2 bg-red-50 border-b border-red-100">
+        <div className="flex items-center justify-center gap-2 py-2 border-b" style={{ background: "color-mix(in srgb, #ef4444 8%, var(--l-bg))", borderColor: "color-mix(in srgb, #ef4444 15%, transparent)" }}>
           <span className="text-xs text-red-500 font-medium">{audioError}</span>
         </div>
       )}
@@ -309,7 +356,8 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.25 }}
               exit={{ opacity: 0, y: -20 }}
-              className="text-base md:text-lg text-gray-400 text-center max-w-2xl mb-8 leading-relaxed"
+              className="text-base md:text-lg text-center max-w-2xl mb-8 leading-relaxed"
+              style={{ color: "var(--l-text4)" }}
             >
               {prev.segment.text}
             </motion.p>
@@ -323,7 +371,8 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-xl md:text-3xl font-bold text-text-dark text-center max-w-2xl leading-relaxed"
+            className="text-xl md:text-3xl font-bold text-center max-w-2xl leading-relaxed"
+            style={{ color: "var(--l-text)" }}
           >
             {current.segment.text}
           </motion.p>
@@ -336,7 +385,8 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 0.25, y: 0 }}
               exit={{ opacity: 0 }}
-              className="text-base md:text-lg text-gray-400 text-center max-w-2xl mt-8 leading-relaxed"
+              className="text-base md:text-lg text-center max-w-2xl mt-8 leading-relaxed"
+              style={{ color: "var(--l-text4)" }}
             >
               {next.segment.text}
             </motion.p>
@@ -345,29 +395,29 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
       </div>
 
       <div className="text-center pb-4">
-        <p className="text-xs text-gray-400 font-medium">
-          {current.chapterTitle} 
-          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-[10px] text-gray-500">
+        <p className="text-xs font-medium" style={{ color: "var(--l-text3)" }}>
+          {current.chapterTitle}
+          <span className="ml-2 px-1.5 py-0.5 rounded text-[10px]" style={{ background: "var(--l-bg-card)", color: "var(--l-text3)" }}>
             {current.audioUrl ? "Real Audio" : "Mock Audio"}
           </span>
         </p>
-        <p className="text-[11px] text-gray-300 mt-0.5">Segment {currentIdx + 1} / {totalSegments}</p>
+        <p className="text-[11px] mt-0.5" style={{ color: "var(--l-text4)" }}>Segment {currentIdx + 1} / {totalSegments}</p>
       </div>
 
       {/* Controls */}
       <div className="px-6 pb-8 max-w-lg mx-auto w-full space-y-4">
         <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400 font-medium tabular-nums w-10 text-right">
+          <span className="text-xs font-medium tabular-nums w-10 text-right" style={{ color: "var(--l-text3)" }}>
             {formatTime(elapsedSec)}
           </span>
-          <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--l-bg-card)" }}>
             <motion.div
-              className="h-full bg-brand-coral-500 rounded-full"
+              className="h-full bg-indigo-500 rounded-full"
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.3 }}
             />
           </div>
-          <span className="text-xs text-gray-400 font-medium tabular-nums w-10">
+          <span className="text-xs font-medium tabular-nums w-10" style={{ color: "var(--l-text3)" }}>
             {formatTime(totalSec)}
           </span>
         </div>
@@ -375,27 +425,46 @@ export default function AudioLesson({ pdfId, chapters }: AudioLessonProps) {
         <div className="flex items-center justify-center gap-6">
           <button
             onClick={cycleSpeed}
-            className="text-xs font-bold text-gray-500 hover:text-text-dark bg-gray-100 px-3 py-1.5 rounded-full transition-colors min-w-[48px]"
+            className="text-xs font-bold px-3 py-1.5 rounded-full transition-colors min-w-[48px]"
+            style={{ color: "var(--l-text3)", background: "var(--l-bg-card)" }}
           >
             {speed}x
           </button>
 
-          <button onClick={skipBack} className="text-gray-400 hover:text-gray-600 transition-colors">
+          <button onClick={skipBack} className="transition-colors" style={{ color: "var(--l-text3)" }}>
             <SkipBack className="w-6 h-6" />
           </button>
 
           <button
             onClick={togglePlay}
-            className="w-14 h-14 rounded-full bg-text-dark text-white flex items-center justify-center hover:bg-gray-800 transition-all active:scale-95 shadow-lg"
+            className="w-14 h-14 rounded-full flex items-center justify-center transition-all active:scale-95"
+            style={{ background: "var(--l-text)", color: "var(--l-bg)" }}
           >
             {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 translate-x-0.5" />}
           </button>
 
-          <button onClick={skipForward} className="text-gray-400 hover:text-gray-600 transition-colors">
+          <button onClick={skipForward} className="transition-colors" style={{ color: "var(--l-text3)" }}>
             <SkipForward className="w-6 h-6" />
           </button>
 
-          <div className="min-w-[48px]" />
+          <div className="flex items-center gap-1.5 min-w-[80px]">
+            <button
+              onClick={() => setVolume((v) => v === 0 ? 0.5 : 0)}
+              className="transition-colors"
+              style={{ color: "var(--l-text3)" }}
+            >
+              {volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.01}
+              value={volume}
+              onChange={(e) => setVolume(parseFloat(e.target.value))}
+              className="w-16 h-1 accent-white cursor-pointer"
+            />
+          </div>
         </div>
       </div>
     </div>

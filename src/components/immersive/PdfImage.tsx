@@ -14,8 +14,11 @@ export default function PdfImage({ page, caption, pageImages }: PdfImageProps) {
   if (!imageUrl) {
     // Fallback: show placeholder with page reference
     return (
-      <div className="my-8 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 p-6 text-center">
-        <span className="text-gray-400 text-sm font-medium">
+      <div
+        className="my-8 rounded-2xl border-2 border-dashed p-6 text-center"
+        style={{ background: "var(--l-bg-card)", borderColor: "var(--l-border)" }}
+      >
+        <span className="text-sm font-medium" style={{ color: "var(--l-text3)" }}>
           🖼️ Image from page {page}: {caption}
         </span>
       </div>
@@ -24,7 +27,10 @@ export default function PdfImage({ page, caption, pageImages }: PdfImageProps) {
 
   return (
     <figure className="my-8">
-      <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
+      <div
+        className="rounded-2xl overflow-hidden border shadow-sm"
+        style={{ borderColor: "var(--l-border)", background: "var(--l-bg-card-solid)" }}
+      >
         <img
           src={imageUrl}
           alt={caption}
@@ -33,7 +39,7 @@ export default function PdfImage({ page, caption, pageImages }: PdfImageProps) {
         />
       </div>
       {caption && (
-        <figcaption className="text-center text-xs text-gray-500 mt-3 font-medium italic">
+        <figcaption className="text-center text-xs mt-3 font-medium italic" style={{ color: "var(--l-text2)" }}>
           📖 {caption}
         </figcaption>
       )}

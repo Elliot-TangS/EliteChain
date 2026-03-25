@@ -1,0 +1,277 @@
+{
+  "title": "Standard Assumptions of International Trade",
+  "total_slides": 8,
+  "chapters": [
+    {
+      "chapter_index": 1,
+      "chapter_title": "Foundations of Trade Theory",
+      "slides": [
+        {
+          "slide_index": 0,
+          "visual": {
+            "headline": "Standard Assumptions of International Trade",
+            "bullets": [
+              "Applied General Equilibrium Theory",
+              "Hierarchical Market Structures",
+              "Introduction to Core Concepts"
+            ],
+            "layout": "title",
+            "image_suggestion": "A high-quality minimalist world map with glowing connection lines.",
+            "accent_color": "#6366F1",
+            "icon_suggestion": "🌍"
+          },
+          "narration": [
+            {
+              "id": "s0-n0",
+              "text": "Welcome to our deep dive into the foundational assumptions that govern how we model international trade in economic theory.",
+              "estimated_duration": 4.5
+            },
+            {
+              "id": "s0-n1",
+              "text": "We should think of trade theory as a specific application of general equilibrium theory, but with a unique hierarchical twist.",
+              "estimated_duration": 4.8
+            },
+            {
+              "id": "s0-n2",
+              "text": "Today, we will establish the framework that allows us to distinguish between domestic factor markets and global goods markets.",
+              "estimated_duration": 5
+            }
+          ],
+          "estimated_duration": 14.3
+        },
+        {
+          "slide_index": 1,
+          "visual": {
+            "headline": "Distinguishing Goods and Factors",
+            "bullets": [
+              "Goods: Mobile and elastic",
+              "Factors: Immobile and fixed",
+              "Utility vs Income generation"
+            ],
+            "layout": "comparison",
+            "image_suggestion": "A split screen showing a shipping container on one side and a factory floor on the other.",
+            "accent_color": "#8B5CF6",
+            "icon_suggestion": "📦"
+          },
+          "narration": [
+            {
+              "id": "s1-n0",
+              "text": "In our models, we treat goods and factors as distinct entities based on their mobility and their role in utility.",
+              "estimated_duration": 4.2
+            },
+            {
+              "id": "s1-n1",
+              "text": "Goods flow freely across borders and enter directly into consumer utility functions, meaning they are internationally mobile and elastically supplied.",
+              "estimated_duration": 5.5
+            },
+            {
+              "id": "s1-n2",
+              "text": "Factors, such as labor and land, are typically immobile and only affect utility indirectly through the domestic income they generate.",
+              "estimated_duration": 5.2
+            }
+          ],
+          "estimated_duration": 14.9
+        },
+        {
+          "slide_index": 2,
+          "visual": {
+            "headline": "The Central Issues in Trade",
+            "bullets": [
+              "Integration's effect on good prices",
+              "Impact on factor price and allocation",
+              "Consequences for production and welfare"
+            ],
+            "layout": "bullets",
+            "image_suggestion": "Flowchart showing market integration leading to price changes and then to welfare outcomes.",
+            "accent_color": "#06B6D4",
+            "icon_suggestion": "⚖️"
+          },
+          "narration": [
+            {
+              "id": "s2-n0",
+              "text": "When we study international trade, we are essentially trying to answer two core questions regarding market integration and its results.",
+              "estimated_duration": 4.8
+            },
+            {
+              "id": "s2-n1",
+              "text": "First, we examine how the merging of local markets into a global whole changes the prices of the goods we consume.",
+              "estimated_duration": 5
+            },
+            {
+              "id": "s2-n2",
+              "text": "Second, we track how those price shifts eventually impact factor prices, where resources are allocated, and the overall national welfare.",
+              "estimated_duration": 5.3
+            }
+          ],
+          "estimated_duration": 15.1
+        },
+        {
+          "slide_index": 3,
+          "visual": {
+            "headline": "The Primacy of the Supply Side",
+            "bullets": [
+              "Productivity and factor endowments",
+              "Identical homothetic preferences assumed",
+              "Focus on production over taste"
+            ],
+            "layout": "quote",
+            "image_suggestion": "Text bubble containing the quote over a background of a modern industrial facility.",
+            "accent_color": "#10B981",
+            "icon_suggestion": "🏭"
+          },
+          "narration": [
+            {
+              "id": "s3-n0",
+              "text": "It is important to note that most trade models emphasize the supply side while remaining largely silent on the demand side.",
+              "estimated_duration": 5.1
+            },
+            {
+              "id": "s3-n1",
+              "text": "We assume that trade flows are driven by differences in productivity or factor endowments rather than varied tastes across different nations.",
+              "estimated_duration": 5.4
+            },
+            {
+              "id": "s3-n2",
+              "text": "By assuming consumers have identical preferences everywhere, we can focus entirely on how production differences create a comparative advantage.",
+              "estimated_duration": 5.2
+            }
+          ],
+          "estimated_duration": 15.7
+        },
+        {
+          "slide_index": 4,
+          "visual": {
+            "headline": "Neoclassical Trade Model Assumptions",
+            "bullets": [
+              "Perfect competition in all markets",
+              "Constant returns to scale (CRS)",
+              "Total absence of market distortions"
+            ],
+            "layout": "bullets",
+            "image_suggestion": "Three pillars labeled 'Competition', 'Scale', and 'Efficiency' supporting a Greek-style building.",
+            "accent_color": "#F59E0B",
+            "icon_suggestion": "🏛️"
+          },
+          "narration": [
+            {
+              "id": "s4-n0",
+              "text": "Neoclassical trade models are built upon three very specific pillars that allow us to derive sharp and clear mathematical predictions.",
+              "estimated_duration": 4.9
+            },
+            {
+              "id": "s4-n1",
+              "text": "We assume perfect competition and constant returns to scale, which simplifies the relationship between inputs and outputs across the economy.",
+              "estimated_duration": 5.3
+            },
+            {
+              "id": "s4-n2",
+              "text": "Additionally, we assume there are no distortions like taxes or externalities that would prevent markets from reaching an efficient equilibrium.",
+              "estimated_duration": 5.5
+            }
+          ],
+          "estimated_duration": 15.7
+        },
+        {
+          "slide_index": 5,
+          "visual": {
+            "headline": "Static vs Dynamic Perspectives",
+            "bullets": [
+              "Long-run view in trade models",
+              "Macro focus on dynamic change",
+              "Flexibility through reinterpretation"
+            ],
+            "layout": "comparison",
+            "image_suggestion": "A still photograph contrasted with a blurred motion video capture of a busy port.",
+            "accent_color": "#EF4444",
+            "icon_suggestion": "⏳"
+          },
+          "narration": [
+            {
+              "id": "s5-n0",
+              "text": "Most trade models take a static, long-run view, which differs from the dynamic, time-sensitive models used in international macroeconomics.",
+              "estimated_duration": 5.2
+            },
+            {
+              "id": "s5-n1",
+              "text": "While these static assumptions seem strong, they are actually quite flexible if we apply a bit of clever reinterpretation to them.",
+              "estimated_duration": 5
+            },
+            {
+              "id": "s5-n2",
+              "text": "For instance, we can treat the same good produced at different times as two different goods to model intertemporal trade.",
+              "estimated_duration": 5.1
+            }
+          ],
+          "estimated_duration": 15.3
+        },
+        {
+          "slide_index": 6,
+          "visual": {
+            "headline": "Modeling Revenue and Expenditure",
+            "bullets": [
+              "Revenue functions for technology",
+              "Expenditure functions for utility",
+              "Samuelson's gains from trade"
+            ],
+            "layout": "comparison",
+            "image_suggestion": "Mathematical symbols for max and min functions paired with consumption and production icons.",
+            "accent_color": "#6366F1",
+            "icon_suggestion": "📈"
+          },
+          "narration": [
+            {
+              "id": "s6-n0",
+              "text": "To prove the gains from trade, we use revenue functions to summarize a country's technology and output maximization capabilities.",
+              "estimated_duration": 5.3
+            },
+            {
+              "id": "s6-n1",
+              "text": "The revenue function captures the maximum value of output given current prices and a country's fixed endowment of factors.",
+              "estimated_duration": 5
+            },
+            {
+              "id": "s6-n2",
+              "text": "On the consumer side, expenditure functions help us calculate the minimum cost required for a household to achieve its target utility.",
+              "estimated_duration": 5.4
+            }
+          ],
+          "estimated_duration": 15.7
+        },
+        {
+          "slide_index": 7,
+          "visual": {
+            "headline": "Summary of Trade Foundations",
+            "bullets": [
+              "Factor-Good distinction is key",
+              "Focus on supply-side drivers",
+              "Static models with flexible uses",
+              "Foundational Neoclassical assumptions"
+            ],
+            "layout": "summary",
+            "image_suggestion": "A summary board showing the main icons used throughout the presentation (Globe, Factory, Pillar, Graph).",
+            "accent_color": "#8B5CF6",
+            "icon_suggestion": "🎓"
+          },
+          "narration": [
+            {
+              "id": "s7-n0",
+              "text": "To wrap things up, remember that the distinction between mobile goods and immobile factors is the bedrock of our analysis.",
+              "estimated_duration": 4.9
+            },
+            {
+              "id": "s7-n1",
+              "text": "By relying on neoclassical assumptions like perfect competition, we can build a clear picture of how global markets influence local welfare.",
+              "estimated_duration": 5.2
+            },
+            {
+              "id": "s7-n2",
+              "text": "As we move forward, we will see how these core principles apply to specific models like Ricardo and Heckscher-Ohlin.",
+              "estimated_duration": 5.1
+            }
+          ],
+          "estimated_duration": 15.2
+        }
+      ]
+    }
+  ]
+}

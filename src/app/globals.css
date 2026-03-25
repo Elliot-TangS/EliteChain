@@ -1,32 +1,317 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-coral-500: #F4A261;
-  --color-brand-coral-600: #E76F51;
-  
-  --color-card-warm: #FFF8F2;
-  --color-card-warm-dark: #FEF0E4;
+  /* Apple-tech palette */
+  --color-brand-coral-500: #6366F1;
+  --color-brand-coral-600: #4F46E5;
 
-  --color-text-dark: #1A1A1A;
-  --color-text-gray: #6B7280;
+  --color-card-warm: #FFFFFF;
+  --color-card-warm-dark: #F5F5F7;
 
-  --color-subject-economics: #F97316;
-  --color-subject-history: #EF4444;
-  --color-subject-sociology: #D946EF;
-  --color-subject-biology: #22C55E;
+  --color-text-dark: #1D1D1F;
+  --color-text-gray: #86868B;
 
-  --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+  --color-subject-economics: #007AFF;
+  --color-subject-history: #FF3B30;
+  --color-subject-sociology: #AF52DE;
+  --color-subject-biology: #34C759;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* Dark panel colors */
+  --color-dark-bg: #0A0A0B;
+  --color-dark-panel: #141416;
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-glow: 0 0 60px rgba(99,102,241,0.15);
+  --shadow-glow-lg: 0 0 120px rgba(99,102,241,0.2);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #1A1A1A;
+  --background: #F5F5F7;
+  --foreground: #1D1D1F;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@keyframes grid-fade {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes gradient-shift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Premium shimmer sweep for CTA buttons */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Gradient border rotation for premium cards */
+@keyframes border-rotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+/* Glow pulse for icons */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shimmer sweep for progress bars and banners */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Glow breathe for badges and active elements */
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 0 rgba(99,102,241,0); }
+  50% { box-shadow: 0 0 20px var(--a-glow, rgba(99,102,241,0.15)); }
+}
+
+/* ── Learn page theme system ── */
+[data-learn-theme="dark"] {
+  --l-bg: #0A0A0B;
+  --l-bg-el: #0e0e10;
+  --l-bg-card: rgba(255,255,255,0.03);
+  --l-bg-card-solid: #161618;
+  --l-bg-hover: rgba(255,255,255,0.05);
+  --l-border: rgba(255,255,255,0.06);
+  --l-border-strong: rgba(255,255,255,0.12);
+  --l-text: rgba(255,255,255,0.9);
+  --l-text2: rgba(255,255,255,0.55);
+  --l-text3: rgba(255,255,255,0.30);
+  --l-text4: rgba(255,255,255,0.15);
+  --l-prose: rgba(255,255,255,0.55);
+  --l-bold: rgba(255,255,255,0.9);
+  --l-concept-bg: rgba(99,102,241,0.1);
+  --l-concept-border: rgba(99,102,241,0.2);
+  --l-concept-label: rgba(99,102,241,0.6);
+  --l-concept-accent: #818cf8;
+  --l-btn-primary-text: #ffffff;
+  --l-analogy-badge-bg: rgba(139,92,246,0.15);
+  --l-analogy-badge-text: #c4b5fd;
+  --l-analogy-border: rgba(139,92,246,0.3);
+  --l-tip-bg: rgba(59,130,246,0.1);
+  --l-tip-border: rgba(59,130,246,0.2);
+  --l-tip-label: #60a5fa;
+  --l-tip-text: rgba(147,197,253,0.6);
+  --l-warn-bg: rgba(245,158,11,0.1);
+  --l-warn-border: rgba(245,158,11,0.2);
+  --l-warn-label: #fbbf24;
+  --l-warn-text: rgba(253,230,138,0.6);
+  --l-fun-bg: rgba(139,92,246,0.1);
+  --l-fun-border: rgba(139,92,246,0.2);
+  --l-fun-label: #a78bfa;
+  --l-fun-text: rgba(196,181,253,0.6);
+  --l-game-bg: rgba(255,255,255,0.03);
+  --l-game-border: rgba(255,255,255,0.06);
+  --l-game-card: rgba(255,255,255,0.04);
+  --l-game-card-border: rgba(255,255,255,0.08);
+  --l-game-card-hover: rgba(255,255,255,0.06);
+  --l-correct-bg: rgba(34,197,94,0.1);
+  --l-correct-border: rgba(34,197,94,0.2);
+  --l-correct-text: #4ade80;
+  --l-wrong-bg: rgba(239,68,68,0.1);
+  --l-wrong-border: rgba(239,68,68,0.2);
+  --l-wrong-text: #f87171;
+  --l-accent-bg: rgba(59,130,246,0.1);
+  --l-accent-border: rgba(59,130,246,0.2);
+  --l-accent-text: #60a5fa;
+  --l-accent-solid: #3b82f6;
+  --l-accent2-bg: rgba(139,92,246,0.1);
+  --l-accent2-border: rgba(139,92,246,0.2);
+  --l-accent2-text: #a78bfa;
+  --l-accent2-solid: #8b5cf6;
+  --l-selected-bg: rgba(99,102,241,0.15);
+  --l-selected-border: rgba(99,102,241,0.4);
+  --l-selected-text: #818cf8;
+  --l-mastery-green: #4ade80;
+  --l-mastery-yellow: #fbbf24;
+  --l-mastery-red: #f87171;
+  --l-progress-track: rgba(255,255,255,0.04);
+  --l-progress-dot: rgba(255,255,255,0.10);
+  --l-btn-secondary-bg: rgba(255,255,255,0.04);
+  --l-btn-secondary-border: rgba(255,255,255,0.06);
+  --l-btn-secondary-text: rgba(255,255,255,0.40);
+  --l-logo-filter: brightness(0) invert(1);
+  --l-slide-bg: #0e0e10;
+  --l-slide-nav-bg: rgba(0,0,0,0.4);
+  --l-slide-nav-text: rgba(255,255,255,0.7);
+}
+
+/* ── App-wide theme system (dashboard, upload, settings) ── */
+[data-app-theme="light"] {
+  --a-bg: #FAFAFA;
+  --a-bg-el: #F5F5F7;
+  --a-bg-card: #FFFFFF;
+  --a-bg-card-hover: #F5F5F7;
+  --a-bg-hover: rgba(0,0,0,0.02);
+  --a-bg-input: #F5F5F7;
+  --a-bg-sidebar: #FFFFFF;
+  --a-bg-mobile-bar: rgba(255,255,255,0.80);
+  --a-bg-modal-backdrop: rgba(0,0,0,0.40);
+  --a-bg-modal: #FFFFFF;
+  --a-bg-toast: #1D1D1F;
+  --a-border: rgba(0,0,0,0.04);
+  --a-border-strong: rgba(0,0,0,0.08);
+  --a-border-dashed: rgba(0,0,0,0.08);
+  --a-text: #1D1D1F;
+  --a-text2: #86868B;
+  --a-text3: #9CA3AF;
+  --a-text-on-toast: #FFFFFF;
+  --a-chart-grid: #F0F0F2;
+  --a-chart-axis: #86868B;
+  --a-tooltip-bg: #1D1D1F;
+  --a-tooltip-text: #FFFFFF;
+  --a-tooltip-label: #86868B;
+  --a-progress-track: rgba(0,0,0,0.04);
+  --a-heatmap-0: #F5F5F7;
+  --a-heatmap-1: #C7D2FE;
+  --a-heatmap-2: #A5B4FC;
+  --a-heatmap-3: #818CF8;
+  --a-heatmap-4: #6366F1;
+  --a-logo-filter: none;
+  --a-glass: rgba(255,255,255,0.60);
+  --a-glass-border: rgba(0,0,0,0.06);
+  --a-glass-hover: rgba(255,255,255,0.80);
+  --a-glow: rgba(99,102,241,0.08);
+  --a-glow-strong: rgba(99,102,241,0.15);
+  --a-card-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  --a-card-shadow-hover: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+[data-app-theme="dark"] {
+  --a-bg: #0A0A0B;
+  --a-bg-el: #111113;
+  --a-bg-card: rgba(255,255,255,0.03);
+  --a-bg-card-hover: rgba(255,255,255,0.05);
+  --a-bg-hover: rgba(255,255,255,0.04);
+  --a-bg-input: rgba(255,255,255,0.05);
+  --a-bg-sidebar: #0e0e10;
+  --a-bg-mobile-bar: rgba(14,14,16,0.85);
+  --a-bg-modal-backdrop: rgba(0,0,0,0.60);
+  --a-bg-modal: #161618;
+  --a-bg-toast: #FFFFFF;
+  --a-border: rgba(255,255,255,0.06);
+  --a-border-strong: rgba(255,255,255,0.10);
+  --a-border-dashed: rgba(255,255,255,0.10);
+  --a-text: rgba(255,255,255,0.90);
+  --a-text2: rgba(255,255,255,0.50);
+  --a-text3: rgba(255,255,255,0.30);
+  --a-text-on-toast: #0A0A0B;
+  --a-chart-grid: rgba(255,255,255,0.06);
+  --a-chart-axis: rgba(255,255,255,0.40);
+  --a-tooltip-bg: #FFFFFF;
+  --a-tooltip-text: #0A0A0B;
+  --a-tooltip-label: #86868B;
+  --a-progress-track: rgba(255,255,255,0.06);
+  --a-heatmap-0: rgba(255,255,255,0.04);
+  --a-heatmap-1: rgba(99,102,241,0.15);
+  --a-heatmap-2: rgba(99,102,241,0.30);
+  --a-heatmap-3: rgba(99,102,241,0.50);
+  --a-heatmap-4: #6366F1;
+  --a-logo-filter: brightness(0) invert(1);
+  --a-glass: rgba(255,255,255,0.03);
+  --a-glass-border: rgba(255,255,255,0.08);
+  --a-glass-hover: rgba(255,255,255,0.06);
+  --a-glow: rgba(99,102,241,0.15);
+  --a-glow-strong: rgba(99,102,241,0.25);
+  --a-card-shadow: none;
+  --a-card-shadow-hover: 0 8px 30px rgba(99,102,241,0.1);
+}
+
+[data-learn-theme="light"] {
+  --l-bg: #FFFFFF;
+  --l-bg-el: #FAFAFA;
+  --l-bg-card: #F5F5F7;
+  --l-bg-card-solid: #F0F0F2;
+  --l-bg-hover: #EBEBED;
+  --l-border: rgba(0,0,0,0.06);
+  --l-border-strong: rgba(0,0,0,0.12);
+  --l-text: #1D1D1F;
+  --l-text2: #86868B;
+  --l-text3: #9CA3AF;
+  --l-text4: #D1D5DB;
+  --l-prose: #374151;
+  --l-bold: #1D1D1F;
+  --l-concept-bg: rgba(99,102,241,0.05);
+  --l-concept-border: rgba(99,102,241,0.3);
+  --l-concept-label: rgba(99,102,241,0.7);
+  --l-concept-accent: #4f46e5;
+  --l-btn-primary-text: #ffffff;
+  --l-analogy-badge-bg: #ede9fe;
+  --l-analogy-badge-text: #7c3aed;
+  --l-analogy-border: rgba(139,92,246,0.3);
+  --l-tip-bg: #eff6ff;
+  --l-tip-border: #bfdbfe;
+  --l-tip-label: #1d4ed8;
+  --l-tip-text: #1e3a5f;
+  --l-warn-bg: #fffbeb;
+  --l-warn-border: #fde68a;
+  --l-warn-label: #b45309;
+  --l-warn-text: #78350f;
+  --l-fun-bg: #faf5ff;
+  --l-fun-border: #e9d5ff;
+  --l-fun-label: #7c3aed;
+  --l-fun-text: #4c1d95;
+  --l-game-bg: #F9FAFB;
+  --l-game-border: rgba(0,0,0,0.08);
+  --l-game-card: #FFFFFF;
+  --l-game-card-border: rgba(0,0,0,0.10);
+  --l-game-card-hover: #F3F4F6;
+  --l-correct-bg: #ecfdf5;
+  --l-correct-border: #a7f3d0;
+  --l-correct-text: #059669;
+  --l-wrong-bg: #fef2f2;
+  --l-wrong-border: #fecaca;
+  --l-wrong-text: #dc2626;
+  --l-accent-bg: #eff6ff;
+  --l-accent-border: #bfdbfe;
+  --l-accent-text: #2563eb;
+  --l-accent-solid: #3b82f6;
+  --l-accent2-bg: #f5f3ff;
+  --l-accent2-border: #ddd6fe;
+  --l-accent2-text: #7c3aed;
+  --l-accent2-solid: #8b5cf6;
+  --l-selected-bg: rgba(99,102,241,0.08);
+  --l-selected-border: rgba(99,102,241,0.3);
+  --l-selected-text: #4f46e5;
+  --l-mastery-green: #059669;
+  --l-mastery-yellow: #d97706;
+  --l-mastery-red: #dc2626;
+  --l-progress-track: #E5E7EB;
+  --l-progress-dot: #D1D5DB;
+  --l-btn-secondary-bg: #F5F5F7;
+  --l-btn-secondary-border: rgba(0,0,0,0.04);
+  --l-btn-secondary-text: #86868B;
+  --l-logo-filter: none;
+  --l-slide-bg: #FFFFFF;
+  --l-slide-nav-bg: rgba(255,255,255,0.8);
+  --l-slide-nav-text: #4B5563;
 }

@@ -28,6 +28,7 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const autoAdvanceRef = useRef(false);
@@ -40,7 +41,18 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
   // Load slides content
   const loadSlides = useCallback(async () => {
     if (pdfId === "demo") {
-      setSlidesContent(DEMO_SLIDES);
+      try {
+        const [slidesRes, audioRes] = await Promise.all([
+          fetch("/demo-audio/slides.json"),
+          fetch("/demo-audio/audio-meta.json"),
+        ]);
+        const slidesData = await slidesRes.json();
+        const audioData = await audioRes.json();
+        setSlidesContent(slidesData);
+        setAudioMeta(audioData);
+      } catch {
+        setSlidesContent(DEMO_SLIDES);
+      }
       setLoading(false);
       return;
     }
@@ -156,13 +168,14 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
     }
   }, [currentAudioUrl, isPlaying, currentSlideIdx]);
 
-  // Update speed/mute on the fly
+  // Update speed/mute/volume on the fly
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.playbackRate = speed;
       audioRef.current.muted = muted;
+      audioRef.current.volume = volume;
     }
-  }, [speed, muted]);
+  }, [speed, muted, volume]);
 
   // Track narration position based on audio time (or mock it if no audio)
   useEffect(() => {
@@ -273,9 +286,9 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
   if (loading) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center gap-4">
-        <Loader2 className="w-8 h-8 text-brand-coral-500 animate-spin" />
-        <p className="text-text-gray font-medium">Generating presentation slides...</p>
-        <p className="text-xs text-gray-400">This may take a few seconds</p>
+        <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--l-text3)" }} />
+        <p className="font-medium" style={{ color: "var(--l-text3)" }}>Generating slides...</p>
+        <p className="text-xs" style={{ color: "var(--l-text4)" }}>This may take a few seconds</p>
       </div>
     );
   }
@@ -286,7 +299,8 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
         <p className="text-red-500 font-medium">{error || "No slides available"}</p>
         <button
           onClick={() => { setLoading(true); setError(null); loadSlides(); }}
-          className="px-4 py-2 bg-brand-coral-500 text-white rounded-lg text-sm font-semibold hover:bg-brand-coral-600"
+          className="px-4 py-2 rounded-lg text-sm font-medium"
+          style={{ background: "var(--l-bg-card-solid)", color: "var(--l-text)" }}
         >
           Try Again
         </button>
@@ -304,12 +318,12 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
 
       {/* Top bar */}
       <div className="w-full flex items-center justify-between">
-        <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--l-text3)" }}>
           {slidesContent.chapters[0]?.chapter_title}
         </span>
         <div className="flex items-center gap-3">
           {audioLoading && (
-            <span className="flex items-center gap-1.5 text-xs text-brand-coral-500 font-medium">
+            <span className="flex items-center gap-1.5 text-xs text-indigo-500 font-medium">
               <Loader2 className="w-3 h-3 animate-spin" />
               Generating audio...
             </span>
@@ -319,14 +333,14 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
               {audioError}
             </span>
           )}
-          <span className="text-xs font-bold text-gray-400">
+          <span className="text-xs font-bold" style={{ color: "var(--l-text3)" }}>
             {currentSlideIdx + 1} / {totalSlides}
           </span>
         </div>
       </div>
 
       {/* Slide viewer (16:9) */}
-      <div className="w-full aspect-video bg-white rounded-2xl shadow-lg border border-gray-100 relative overflow-hidden">
+      <div className="w-full aspect-video rounded-2xl relative overflow-hidden transition-colors duration-300" style={{ background: "var(--l-slide-bg)", border: "1px solid var(--l-border)", boxShadow: "0 8px 40px rgba(0,0,0,0.15)" }}>
         <AnimatePresence mode="wait">
           <SlideRenderer
             key={currentSlideIdx}
@@ -339,16 +353,18 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
         <button
           onClick={prevSlide}
           disabled={currentSlideIdx === 0}
-          className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 bg-white/80 backdrop-blur hover:bg-white rounded-full shadow-md transition-all disabled:opacity-0 disabled:pointer-events-none"
+          className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 backdrop-blur rounded-full transition-all disabled:opacity-0 disabled:pointer-events-none"
+          style={{ background: "var(--l-slide-nav-bg)" }}
         >
-          <ChevronLeft className="w-5 h-5 text-gray-600" />
+          <ChevronLeft className="w-5 h-5" style={{ color: "var(--l-slide-nav-text)" }} />
         </button>
         <button
           onClick={nextSlide}
           disabled={currentSlideIdx === totalSlides - 1}
-          className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 bg-white/80 backdrop-blur hover:bg-white rounded-full shadow-md transition-all disabled:opacity-0 disabled:pointer-events-none"
+          className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 backdrop-blur rounded-full transition-all disabled:opacity-0 disabled:pointer-events-none"
+          style={{ background: "var(--l-slide-nav-bg)" }}
         >
-          <ChevronRight className="w-5 h-5 text-gray-600" />
+          <ChevronRight className="w-5 h-5" style={{ color: "var(--l-slide-nav-text)" }} />
         </button>
 
         {/* Slide progress dots */}
@@ -358,7 +374,7 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
               key={i}
               onClick={() => goToSlide(i)}
               className={`h-1.5 rounded-full transition-all ${
-                i === currentSlideIdx ? "w-6 bg-brand-coral-500" : "w-1.5 bg-gray-300 hover:bg-gray-400"
+                i === currentSlideIdx ? "w-6 bg-indigo-500" : "w-1.5 bg-white/10 hover:bg-white/20"
               }`}
             />
           ))}
@@ -366,7 +382,7 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
       </div>
 
       {/* Narration panel */}
-      <div className="w-full bg-gradient-to-br from-orange-50 to-amber-50/50 border border-orange-100 rounded-2xl p-5">
+      <div className="w-full rounded-2xl p-5 transition-colors duration-300" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border)" }}>
         <div className="flex items-start gap-4">
           {/* Narration text */}
           <div className="flex-1 space-y-2">
@@ -379,9 +395,13 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
                 onClick={() => setActiveNarrationIdx(i)}
                 className={`text-sm md:text-base leading-relaxed cursor-pointer rounded-lg px-2 py-1 -mx-2 transition-all ${
                   i === activeNarrationIdx
-                    ? "text-text-dark font-medium bg-white/60"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "font-medium rounded-lg px-2 py-1 -mx-2"
+                    : "rounded-lg px-2 py-1 -mx-2"
                 }`}
+                style={{
+                  color: i === activeNarrationIdx ? "var(--l-text)" : "var(--l-text3)",
+                  background: i === activeNarrationIdx ? "var(--l-bg-card)" : undefined,
+                }}
               >
                 {seg.text}
               </motion.p>
@@ -395,37 +415,61 @@ export default function SlidesNarration({ pdfId, chapters }: SlidesNarrationProp
         <button
           onClick={togglePlay}
           disabled={!hasAudio && pdfId !== "demo"}
-          className={`p-2 rounded-full transition-all ${
-            hasAudio || pdfId === "demo"
-              ? "text-brand-coral-500 hover:bg-orange-50"
-              : "text-gray-300 cursor-not-allowed"
-          }`}
+          className="p-2 rounded-full transition-all"
+          style={{ color: hasAudio || pdfId === "demo" ? "var(--l-text)" : "var(--l-text4)" }}
         >
           {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
         </button>
 
-        <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+        <div
+          className="flex-1 h-1.5 rounded-full overflow-hidden cursor-pointer relative"
+          style={{ background: "var(--l-progress-track)" }}
+          onClick={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const targetSlide = Math.min(totalSlides - 1, Math.floor(pct * totalSlides));
+            goToSlide(targetSlide);
+          }}
+        >
           <div
-            className="h-full bg-brand-coral-500 rounded-full transition-all"
+            className="h-full bg-indigo-500 rounded-full transition-all"
             style={{ width: `${((currentSlideIdx + 1) / totalSlides) * 100}%` }}
           />
         </div>
 
         <button
           onClick={cycleSpeed}
-          className="text-xs font-bold text-gray-500 hover:text-text-dark bg-gray-100 px-2.5 py-1 rounded-full transition-colors"
+          className="text-xs font-bold px-2.5 py-1 rounded-full transition-colors"
+          style={{ color: "var(--l-text3)", background: "var(--l-bg-card)" }}
         >
           {speed}x
         </button>
 
         <button
-          onClick={() => setMuted((m) => !m)}
-          className="p-1.5 text-gray-400 hover:text-gray-600"
+          onClick={() => {
+            if (muted) { setMuted(false); if (volume === 0) setVolume(0.5); }
+            else setMuted(true);
+          }}
+          className="p-1.5" style={{ color: "var(--l-text3)" }}
         >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          {muted || volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
         </button>
 
-        <span className="text-xs text-gray-400 font-medium tabular-nums">
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={muted ? 0 : volume}
+          onChange={(e) => {
+            const v = parseFloat(e.target.value);
+            setVolume(v);
+            if (v > 0) setMuted(false);
+          }}
+          className="w-20 h-1 accent-indigo-500 cursor-pointer"
+        />
+
+        <span className="text-xs font-medium tabular-nums" style={{ color: "var(--l-text3)" }}>
           {formatDuration(allSlides.slice(0, currentSlideIdx + 1).reduce((s, sl) => s + sl.estimated_duration, 0))}
           {" / "}
           {formatDuration(allSlides.reduce((s, sl) => s + sl.estimated_duration, 0))}

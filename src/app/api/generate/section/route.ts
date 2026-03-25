@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { geminiGenerateJSON } from "@/lib/gemini";
-import { SYSTEM_PROMPT, buildSectionPrompt } from "@/lib/prompts";
+import { SYSTEM_PROMPT, buildSectionPrompt, formatTrendingContextForPrompt } from "@/lib/prompts";
+import { fetchTrendingContextServer } from "@/lib/search-context";
 
 export async function POST(request: Request) {
   try {
@@ -72,7 +73,18 @@ export async function POST(request: Request) {
       // KYS changed — will regenerate below
     }
 
-    // 5. Build prompt & call Gemini
+    // 5. Fetch trending context (non-blocking, graceful fallback)
+    let trendingContext = "";
+    try {
+      const trending = await fetchTrendingContextServer(kysProfile.interests || []);
+      if (trending.length) {
+        trendingContext = formatTrendingContextForPrompt(trending);
+      }
+    } catch {
+      // Trending context is optional — continue without it
+    }
+
+    // 6. Build prompt & call Gemini
     const userPrompt = buildSectionPrompt(
       chapter_text,
       {
@@ -81,7 +93,9 @@ export async function POST(request: Request) {
         interests: kysProfile.interests || [],
         prior_knowledge: priorKnowledge,
       },
-      priorKnowledge
+      priorKnowledge,
+      undefined,
+      trendingContext
     );
 
     const result = await geminiGenerateJSON(SYSTEM_PROMPT, userPrompt);

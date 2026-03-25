@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { playClick } from "@/lib/game-sounds";
 import type { QuickPoll as QuickPollData } from "@/types/immersive-content";
 
 interface QuickPollProps {
@@ -17,6 +18,7 @@ export default function QuickPoll({ data, onComplete }: QuickPollProps) {
 
   const handleVote = (index: number) => {
     if (showResults) return;
+    playClick();
     setSelected(index);
     // Small delay, then reveal results
     setTimeout(() => {
@@ -26,14 +28,14 @@ export default function QuickPoll({ data, onComplete }: QuickPollProps) {
   };
 
   return (
-    <div className="my-8 bg-gradient-to-br from-violet-50 to-fuchsia-50 rounded-2xl border border-violet-100 p-6">
-      <p className="text-sm font-bold text-gray-700 mb-1 flex items-center gap-2">
+    <div className="my-8 rounded-2xl p-6 transition-colors duration-300" style={{ background: "var(--l-game-bg)", border: "1px solid var(--l-game-border)" }}>
+      <p className="text-sm font-bold mb-1 flex items-center gap-2" style={{ color: "var(--l-text)" }}>
         💬 Quick Poll
       </p>
-      <p className="text-[15px] font-medium text-gray-500 mb-5 italic">
+      <p className="text-[15px] font-medium mb-5 italic" style={{ color: "var(--l-text2)" }}>
         No right or wrong — see what others think
       </p>
-      <h4 className="text-lg font-bold text-gray-900 mb-5">{data.question}</h4>
+      <h4 className="text-lg font-bold mb-5" style={{ color: "var(--l-text)" }}>{data.question}</h4>
 
       {!showResults ? (
         <div className="space-y-3">
@@ -43,9 +45,10 @@ export default function QuickPoll({ data, onComplete }: QuickPollProps) {
               onClick={() => handleVote(i)}
               className={`w-full p-4 rounded-xl border-2 flex items-center gap-3 text-left transition-all ${
                 selected === i
-                  ? "border-violet-500 bg-violet-100 shadow-sm scale-[1.01]"
-                  : "border-gray-200 bg-white hover:border-violet-300 hover:bg-violet-50"
+                  ? "shadow-sm scale-[1.01]"
+                  : "border-[var(--l-game-card-border)] bg-[var(--l-game-card)] hover:bg-[var(--l-game-card-hover)]"
               }`}
+              style={selected === i ? { borderColor: "var(--l-selected-border)", background: "var(--l-selected-bg)" } : undefined}
             >
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0"
@@ -53,23 +56,23 @@ export default function QuickPoll({ data, onComplete }: QuickPollProps) {
               >
                 {String.fromCharCode(65 + i)}
               </div>
-              <span className="font-bold text-gray-800 text-[15px]">{option}</span>
+              <span className="font-bold text-[15px]" style={{ color: "var(--l-text)" }}>{option}</span>
             </button>
           ))}
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
+          <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: "var(--l-text2)" }}>
             📊 What other learners chose:
           </p>
           {data.community_results.map((result, i) => {
             const isUserChoice = data.options[selected!] === result.option;
             return (
               <div key={i} className="flex items-center gap-3">
-                <span className="text-sm font-bold text-gray-700 w-24 shrink-0 truncate">
+                <span className="text-sm font-bold w-24 shrink-0 truncate" style={{ color: "var(--l-text)" }}>
                   {result.option}
                 </span>
-                <div className="flex-1 bg-gray-100 rounded-full h-8 overflow-hidden relative">
+                <div className="flex-1 rounded-full h-8 overflow-hidden relative" style={{ background: "var(--l-game-bg)" }}>
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${result.percentage}%` }}
@@ -81,7 +84,7 @@ export default function QuickPoll({ data, onComplete }: QuickPollProps) {
                   </motion.div>
                 </div>
                 {isUserChoice && (
-                  <span className="text-xs font-bold text-violet-600 bg-violet-100 px-2 py-0.5 rounded-full shrink-0">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full shrink-0" style={{ color: "var(--l-selected-text)", background: "var(--l-selected-bg)" }}>
                     You
                   </span>
                 )}

@@ -126,22 +126,108 @@ export const PRIOR_MAP: Record<string, string> = {
 - 开头用一个挑战性问题抓住注意力`,
 };
 
+// ============================================================
+// Interest-Specific Analogy Guidance
+// ============================================================
+
+export const INTEREST_ANALOGY_MAP: Record<string, string> = {
+  // Sports
+  soccer: "用足球类比：阵型=组织结构，转会市场=经济学，VAR=质量控制，越位陷阱=战略时机，点球大战=高压决策",
+  basketball: "用篮球类比：挡拆=协作策略，三分线=风险回报，选秀=人才评估，暂停=战略暂停，全场紧逼=高压策略",
+  tennis: "用网球类比：发球=先发优势，底线对抽=持久战，网前截击=主动出击，破发点=关键转折",
+  f1: "用F1类比：进站策略=资源分配，DRS=规则优势，轮胎管理=长期规划，排位赛=竞争排名",
+  mma: "用格斗类比：地面技=基础功，站立打击=直接对抗，体重级别=分类系统，裁判终止=干预机制",
+  swimming: "用游泳类比：泳道=专注路径，转身=方向调整，配速=节奏控制，接力=团队协作",
+  cricket: "用板球类比：击球顺序=优先级，投球变化=策略多样性，外场布阵=防御部署",
+
+  // Entertainment
+  gaming: "用游戏类比：技能树=学习路径，Boss战=终极挑战，存档点=检查点，DLC=扩展内容，新手教程=入门引导",
+  movies: "用电影类比：剧本结构=框架设计，蒙太奇=信息压缩，彩蛋=隐藏细节，续集=迭代改进",
+  anime: "用动漫类比：角色弧=成长曲线，力量体系=框架系统，淘汰赛=竞争机制，觉醒=突破瓶颈，回忆杀=背景铺垫",
+  kpop: "用K-pop类比：练习生=培训期，出道=正式发布，应援=社区支持，回归=版本更新，打歌=推广周期",
+  hiphop: "用嘻哈类比：freestyle=即兴创作，beat=节奏基础，采样=引用借鉴，mixtape=试验作品，beef=竞争对抗",
+  tv_shows: "用剧集类比：季度=阶段，伏笔=预设，反转=意外发现，主线=核心逻辑，支线=辅助内容",
+
+  // Culture
+  memes: "用梗文化类比：模板=框架，变体=应用，病毒传播=扩散效应，过气=生命周期，二创=衍生创新",
+  tiktok: "用短视频类比：算法推荐=个性化，完播率=吸引力指标，挑战赛=参与机制，合拍=协作，热门音乐=趋势载体",
+  internet_culture: "用网络文化类比：社区=生态系统，版主=管理者，置顶=优先级，水帖=噪音，精华帖=核心内容",
+  streetwear: "用潮牌类比：联名=跨界合作，限量=稀缺性，发售=发布策略，二级市场=价值波动",
+
+  // Tech
+  ai: "用AI类比：训练=学习过程，模型=知识框架，微调=定制化，幻觉=错误输出，提示词=指令设计",
+  crypto: "用加密货币类比：区块链=分布式账本，挖矿=验证工作，智能合约=自动化规则，去中心化=分散控制",
+  startups: "用创业类比：MVP=最小可行产品，融资轮=阶段性资源，pivot=方向调整，PMF=产品市场匹配",
+  programming: "用编程类比：函数=模块化，bug=错误，重构=优化，API=接口，版本控制=变更管理",
+  gadgets: "用数码产品类比：升级=迭代，兼容性=适配，电池续航=持久力，屏幕分辨率=精细度",
+
+  // Creative
+  art: "用艺术类比：构图=结构设计，色彩理论=分类系统，留白=简约，透视=视角，素描=草稿",
+  photography: "用摄影类比：对焦=聚焦重点，曝光=信息量，景深=层次感，构图=框架，后期=优化",
+  music_production: "用音乐制作类比：混音=整合，采样=引用，BPM=节奏，EQ=平衡调整，母带=最终打磨",
+  design: "用设计类比：原型=草案，迭代=改进，用户体验=易用性，设计系统=规范，响应式=适应性",
+
+  // Lifestyle
+  cooking: "用烹饪类比：食谱=流程，调味=微调，火候=时机，食材=原料，摆盘=呈现",
+  travel: "用旅行类比：路线规划=策略，中转=过渡，目的地=目标，行李=准备，攻略=指南",
+  fitness: "用健身类比：训练计划=学习计划，组数=重复练习，休息日=恢复，增肌=积累，有氧=基础",
+  fashion: "用时尚类比：搭配=组合，基础款=核心概念，潮流=趋势，剪裁=精细度，面料=质量",
+  pets: "用宠物类比：训练=教育，奖励=正反馈，社会化=适应环境，品种特性=个体差异",
+
+  // Academic
+  science: "用科学类比：假设=推测，实验=验证，变量=因素，对照组=比较基准，同行评审=质量检查",
+  business: "用商业类比：ROI=投入产出，市场份额=占比，供应链=流程链，KPI=衡量指标，并购=整合",
+  philosophy: "用哲学类比：思想实验=假设推理，悖论=矛盾，辩证法=对立统一，第一性原理=根本原则",
+  psychology: "用心理学类比：认知偏差=思维陷阱，条件反射=习惯形成，马斯洛需求=层次结构",
+
+  // Nature
+  animals: "用动物类比：食物链=层级关系，迁徙=周期性变化，适应=进化，群居=协作，领地=边界",
+  space: "用太空类比：轨道=路径，引力=吸引力，黑洞=不可逆，光年=尺度，星系=系统",
+  environment: "用环保类比：生态系统=相互依赖，碳足迹=影响，可持续=长期思维，循环利用=复用",
+  outdoors: "用户外类比：登山=渐进挑战，露营=准备工作，导航=方向感，天气=外部因素",
+};
+
 /**
- * Select which mini-game types to include based on KYS
+ * Build interest-specific analogy instructions from user's selected interests
  */
+export function buildInterestAnalogyInstructions(interests: string[]): string {
+  if (!interests.length) return "";
+
+  const instructions = interests
+    .map((id) => INTEREST_ANALOGY_MAP[id])
+    .filter(Boolean)
+    .slice(0, 5); // Cap at 5 to avoid prompt bloat
+
+  if (!instructions.length) return "";
+
+  return `\n## 兴趣领域类比指导（优先使用这些类比方式）
+${instructions.map((inst) => `- ${inst}`).join("\n")}`;
+}
+
+/**
+ * Format trending context for prompt injection
+ */
+export function formatTrendingContextForPrompt(trending: { topic: string; snippet: string }[]): string {
+  if (!trending.length) return "";
+
+  return `\n## 实时兴趣上下文（优先使用这些最新话题作为比喻和举例）
+${trending.map((t) => `- **${t.topic}**: ${t.snippet}`).join("\n")}`;
+}
+
+
 export function selectGameTypes(goal: string, level: string): string[] {
   const base = ["tap_to_reveal", "quick_poll"];
 
   const goalGames: Record<string, string[]> = {
-    exam_prep: ["fill_in_blank", "spot_the_error"],
-    class_study: ["fill_in_blank", "spot_the_error"],
-    curiosity: ["slider_guess", "quick_poll", "spot_the_error"],
-    professional_use: ["spot_the_error", "fill_in_blank", "slider_guess"],
+    exam_prep: ["fill_in_blank", "spot_the_error", "match_pairs", "drag_to_sort", "memory_match", "flashcard_sprint", "timeline_builder", "boss_battle", "daily_challenge"],
+    class_study: ["fill_in_blank", "spot_the_error", "swipe_to_learn", "match_pairs", "flashcard_sprint", "cause_effect_chain", "build_the_concept", "venn_diagram", "breathing_break"],
+    curiosity: ["slider_guess", "quick_poll", "spot_the_error", "bubble_pop", "swipe_to_learn", "hot_take", "debate_mode", "scenario_simulator", "breathing_break"],
+    professional_use: ["spot_the_error", "fill_in_blank", "slider_guess", "drag_to_sort", "flashcard_sprint", "scenario_simulator", "cause_effect_chain", "debate_mode", "boss_battle"],
   };
 
   const levelFilter: Record<string, string[] | null> = {
-    elementary: ["tap_to_reveal", "quick_poll", "fill_in_blank"],
-    middle: ["tap_to_reveal", "quick_poll", "fill_in_blank", "slider_guess"],
+    elementary: ["tap_to_reveal", "quick_poll", "fill_in_blank", "bubble_pop", "swipe_to_learn", "memory_match", "breathing_break"],
+    middle: ["tap_to_reveal", "quick_poll", "fill_in_blank", "slider_guess", "swipe_to_learn", "bubble_pop", "match_pairs", "memory_match", "flashcard_sprint", "hot_take", "breathing_break", "daily_challenge"],
     high: null,
     college: null,
     professional: null,
@@ -164,13 +250,16 @@ export function buildSectionPrompt(
   chapterText: string,
   kys: { education_level: string; learning_goal: string; interests: string[]; prior_knowledge?: string },
   priorKnowledge: string,
-  pageRange?: { start: number; end: number }
+  pageRange?: { start: number; end: number },
+  trendingContext?: string
 ): string {
   const difficultyRules = DIFFICULTY_MAP[kys.education_level] || DIFFICULTY_MAP["high"];
   const goalRules = GOAL_MAP[kys.learning_goal] || GOAL_MAP["class_study"];
   const priorRules = PRIOR_MAP[priorKnowledge] || PRIOR_MAP["brand_new"];
   const gameTypes = selectGameTypes(kys.learning_goal, kys.education_level);
   const interests = kys.interests?.length ? kys.interests.join(", ") : "technology, gaming";
+  const interestAnalogyInstructions = buildInterestAnalogyInstructions(kys.interests || []);
+  const trendingSection = trendingContext || "";
 
   const pageImageInstructions = pageRange
     ? `
@@ -200,6 +289,7 @@ ${goalRules}
 
 ## 起点调整
 ${priorRules}
+${interestAnalogyInstructions}${trendingSection}
 
 ## 要求生成的互动类型（每章至少 3 个不同类型）
 ${gameTypes.map((t) => `- ${t}`).join("\n")}
@@ -250,6 +340,23 @@ ${pageImageInstructions}
 - quick_poll: { "type": "quick_poll", "question": "投票问题？", "options": ["选项1", "选项2"], "community_results": [{ "option": "选项1", "percentage": 52 }] }
 - slider_guess: { "type": "slider_guess", "question": "猜数字？", "unit": "%", "min": 0, "max": 100, "correct": 65, "tolerance": 10, "fun_fact": "趣味事实" }
 - spot_the_error: { "type": "spot_the_error", "prompt": "找错误", "statements": [{ "text": "陈述", "is_correct": true, "explanation": "解释" }] }
+- swipe_to_learn: { "type": "swipe_to_learn", "prompt": "分类这些概念", "left_label": "类别A", "right_label": "类别B", "cards": [{ "text": "概念描述", "correct_side": "left" }] }
+- bubble_pop: { "type": "bubble_pop", "prompt": "点击所有属于X的特征", "bubbles": [{ "text": "特征", "is_correct": true }] }
+- match_pairs: { "type": "match_pairs", "prompt": "配对术语和定义", "pairs": [{ "left": "术语", "right": "定义" }] }
+- drag_to_sort: { "type": "drag_to_sort", "prompt": "按顺序排列", "items": ["项目1", "项目2", "项目3"], "correct_order": [0, 1, 2], "explanation": "解释正确顺序" }
+- memory_match: { "type": "memory_match", "prompt": "翻牌配对", "pairs": [{ "content": "术语", "match": "定义" }] }
+- cause_effect_chain: { "type": "cause_effect_chain", "prompt": "连接因果链", "chain": [{ "cause": "原因", "effect": "结果" }], "explanation": "完整因果链解释" }
+- scenario_simulator: { "type": "scenario_simulator", "prompt": "情境模拟", "scenario": "场景描述", "choices": [{ "text": "选择A", "outcome": "结果A", "is_best": true }, { "text": "选择B", "outcome": "结果B", "is_best": false }], "debrief": "总结" }
+- daily_challenge: { "type": "daily_challenge", "prompt": "每日挑战", "question": "问题", "options": ["A", "B", "C", "D"], "correct": 0, "explanation": "解释", "difficulty": "medium" }
+- boss_battle: { "type": "boss_battle", "prompt": "Boss战", "boss_name": "知识守卫者", "questions": [{ "question": "问题", "options": ["A", "B", "C", "D"], "correct": 1, "damage": 25 }], "boss_hp": 100 }
+- debate_mode: { "type": "debate_mode", "prompt": "辩论", "topic": "辩题", "side_a": "正方", "side_b": "反方", "arguments_a": ["论点1"], "arguments_b": ["论点1"], "verdict": "结论" }
+- venn_diagram: { "type": "venn_diagram", "prompt": "维恩图分类", "label_a": "类别A", "label_b": "类别B", "items": [{ "text": "项目", "zone": "a" }, { "text": "共有项", "zone": "both" }] }
+- build_the_concept: { "type": "build_the_concept", "prompt": "构建概念", "pieces": [{ "text": "片段1", "order": 0 }, { "text": "片段2", "order": 1 }], "result_explanation": "完整概念解释" }
+- timeline_builder: { "type": "timeline_builder", "prompt": "排列时间线", "events": [{ "text": "事件1", "correct_position": 0 }, { "text": "事件2", "correct_position": 1 }], "explanation": "时间线解释" }
+- challenge_a_friend: { "type": "challenge_a_friend", "prompt": "挑战朋友", "questions": [{ "question": "问题", "options": ["A", "B", "C"], "correct": 0 }] }
+- hot_take: { "type": "hot_take", "prompt": "热辣观点", "statement": "一个有争议的观点", "agree_argument": "赞同论据", "disagree_argument": "反对论据", "nuance": "平衡的见解" }
+- breathing_break: { "type": "breathing_break", "prompt": "放松一下", "message": "学了不少，深呼吸放松", "duration_seconds": 30, "tip": "学习小贴士" }
+- flashcard_sprint: { "type": "flashcard_sprint", "prompt": "闪卡冲刺", "cards": [{ "front": "术语", "back": "定义" }] }
 
 ## 教材原文
 ---
@@ -331,10 +438,13 @@ export function buildSlidesPrompt(
   chapterTitle: string,
   chapterIndex: number,
   kys: { education_level: string; learning_goal: string; interests: string[]; prior_knowledge?: string },
-  priorKnowledge: string
+  priorKnowledge: string,
+  trendingContext?: string
 ): string {
   const narrationStyle = NARRATION_STYLE[kys.education_level] || NARRATION_STYLE["high"];
   const interests = kys.interests?.length ? kys.interests.join(", ") : "technology, gaming";
+  const interestAnalogyInstructions = buildInterestAnalogyInstructions(kys.interests || []);
+  const trendingSection = trendingContext || "";
 
   return `将以下教材章节转化为幻灯片演示脚本。
 
@@ -346,6 +456,7 @@ export function buildSlidesPrompt(
 
 ## 旁白风格要求
 ${narrationStyle}
+${interestAnalogyInstructions}${trendingSection}
 
 ## 章节信息
 - 章节序号: ${chapterIndex}

@@ -1,43 +1,119 @@
 import TopNav from "@/components/landing/TopNav";
 import Hero from "@/components/landing/Hero";
-import WaveDecoration from "@/components/landing/WaveDecoration";
-import SubjectFilter from "@/components/landing/SubjectFilter";
-import CourseCard from "@/components/landing/CourseCard";
+import BentoFeatures from "@/components/landing/BentoFeatures";
+import StatsStrip from "@/components/landing/StatsStrip";
+import type { StatItem } from "@/components/landing/StatsStrip";
+import HowItWorks from "@/components/landing/HowItWorks";
+import ShowcaseSection from "@/components/landing/ShowcaseSection";
+import InteractiveDemos from "@/components/landing/InteractiveDemos";
+import Testimonials from "@/components/landing/Testimonials";
+import CTASection from "@/components/landing/CTASection";
+import Footer from "@/components/landing/Footer";
+import { createAdminClient } from "@/lib/supabase/admin";
 
-const MOCK_COURSES = [
-  { id: "1", subject: "Economics", title: "An Overview of Economic Systems", colorClass: "bg-blue-300", iconBg: "bg-blue-50" },
-  { id: "2", subject: "History", title: "Early Human Evolution and Migration", colorClass: "bg-orange-300", iconBg: "bg-orange-50" },
-  { id: "3", subject: "Sociology", title: "What is Sociology?", colorClass: "bg-teal-300", iconBg: "bg-teal-50" },
-  { id: "4", subject: "Biology", title: "Disruptions in the Immune System", colorClass: "bg-indigo-300", iconBg: "bg-indigo-50" },
-  { id: "5", subject: "ELA", title: `"Reading" to understand and respond`, colorClass: "bg-cyan-300", iconBg: "bg-cyan-50" },
-  { id: "6", subject: "Chemistry", title: "Atoms and Molecules", colorClass: "bg-gray-400", iconBg: "bg-gray-100" },
-  { id: "7", subject: "Chemistry", title: "Carbon", colorClass: "bg-red-300", iconBg: "bg-red-50" },
-  { id: "8", subject: "Astronomy", title: "Earth and Sky", colorClass: "bg-yellow-200", iconBg: "bg-yellow-50" },
-  { id: "9", subject: "Computer Science", title: "Intro to data structures and algorithms", colorClass: "bg-gray-300", iconBg: "bg-gray-100" },
-  { id: "10", subject: "Philosophy", title: "Logical Statements", colorClass: "bg-amber-200", iconBg: "bg-amber-50" },
-  { id: "11", subject: "Economics", title: "Microeconomics & Macroeconomics", colorClass: "bg-zinc-200", iconBg: "bg-zinc-50" },
-  { id: "12", subject: "Health", title: "Overview of Anatomy & Physiology", colorClass: "bg-green-300", iconBg: "bg-green-50" },
-  { id: "13", subject: "Astronomy", title: "The \"Long-Haired\" Comets", colorClass: "bg-slate-800", iconBg: "bg-slate-900" },
-  { id: "14", subject: "History", title: "The Ancient Roman Economy", colorClass: "bg-rose-300", iconBg: "bg-rose-50" },
-  { id: "15", subject: "Psychology", title: "Theories of Self-Development", colorClass: "bg-amber-100", iconBg: "bg-amber-50" },
-  { id: "16", subject: "Psychology", title: "What is Learning?", colorClass: "bg-orange-100", iconBg: "bg-orange-50" },
-];
+const CATEGORY_KEYWORDS: Record<string, string[]> = {
+  Economics: ["economics", "economic", "macro", "micro", "finance", "fiscal"],
+  Biology: ["biology", "cell", "genetics", "organism", "anatomy", "physiology"],
+  History: ["history", "ancient", "medieval", "revolution", "civilization"],
+  Chemistry: ["chemistry", "chemical", "atom", "molecule", "reaction"],
+  Physics: ["physics", "quantum", "mechanics", "thermodynamics"],
+  Mathematics: ["math", "calculus", "algebra", "geometry", "statistics"],
+  "Computer Science": ["computer", "algorithm", "data structure", "programming"],
+  Psychology: ["psychology", "cognitive", "behavioral", "mental"],
+  Philosophy: ["philosophy", "ethics", "logic", "metaphysics"],
+  Literature: ["literature", "novel", "poetry", "essay", "fiction"],
+  Astronomy: ["astronomy", "planet", "star", "galaxy", "cosmos"],
+  Sociology: ["sociology", "social", "society", "culture"],
+};
 
-export default function Home() {
+function countSubjects(fileNames: string[]): number {
+  const found = new Set<string>();
+  for (const name of fileNames) {
+    const lower = name.toLowerCase();
+    for (const [cat, kws] of Object.entries(CATEGORY_KEYWORDS)) {
+      if (kws.some((kw) => lower.includes(kw))) {
+        found.add(cat);
+        break;
+      }
+    }
+  }
+  // At least count "Other" if there are files that didn't match
+  if (fileNames.length > 0 && found.size === 0) return 1;
+  return found.size;
+}
+
+function formatNumber(n: number): string {
+  if (n >= 10000) return `${(n / 1000).toFixed(0)}K+`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K+`;
+  return String(n);
+}
+
+async function getStats(): Promise<StatItem[]> {
+  try {
+    const supabase = createAdminClient();
+
+    // Run queries in parallel
+    const [uploadsRes, usersRes, namesRes] = await Promise.all([
+      supabase.from("pdf_uploads").select("id", { count: "exact", head: true }),
+      supabase.from("pdf_uploads").select("user_id"),
+      supabase.from("pdf_uploads").select("file_name"),
+    ]);
+
+    const totalPdfs = uploadsRes.count ?? 0;
+
+    // Distinct users
+    const userIds = new Set((usersRes.data || []).map((r) => r.user_id));
+    const totalUsers = userIds.size;
+
+    // Distinct subjects
+    const fileNames = (namesRes.data || []).map((r) => r.file_name);
+    const subjects = countSubjects(fileNames);
+
+    return [
+      { value: formatNumber(totalPdfs), label: "PDFs Processed" },
+      { value: "3", label: "Learning Modes" },
+      { value: subjects > 0 ? `${subjects}+` : "0", label: "Subjects" },
+      { value: formatNumber(totalUsers), label: "Active Learners" },
+    ];
+  } catch (err) {
+    console.error("Failed to fetch stats:", err);
+    return [
+      { value: "—", label: "PDFs Processed" },
+      { value: "3", label: "Learning Modes" },
+      { value: "—", label: "Subjects" },
+      { value: "—", label: "Active Learners" },
+    ];
+  }
+}
+
+export default async function Home() {
+  const stats = await getStats();
+
   return (
-    <main className="min-h-screen bg-white relative overflow-hidden flex flex-col font-sans pb-24">
-      <WaveDecoration />
+    <main className="min-h-screen flex flex-col font-sans">
       <TopNav />
       <Hero />
-      <SubjectFilter />
 
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {MOCK_COURSES.map(course => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
-      </div>
+      {/* Features bento grid (dark) */}
+      <BentoFeatures />
+      <StatsStrip stats={stats} />
+
+      {/* How it works (light contrast break) */}
+      <HowItWorks />
+
+      {/* Learning modes showcase (dark) */}
+      <ShowcaseSection />
+
+      {/* Interactive demos carousel (dark) */}
+      <InteractiveDemos />
+
+      {/* Social proof (light) */}
+      <Testimonials />
+
+      {/* Final CTA */}
+      <CTASection />
+
+      <Footer />
     </main>
   );
 }

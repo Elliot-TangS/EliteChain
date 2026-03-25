@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { I18nProvider } from "@/lib/i18n";
+import CookieBanner from "@/components/landing/CookieBanner";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,9 +11,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700", "800"],
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -33,9 +35,12 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body
-          className={`${inter.variable} ${poppins.variable} antialiased bg-white text-gray-900 font-sans`}
+          className={`${inter.variable} ${spaceGrotesk.variable} antialiased bg-[#F5F5F7] text-[#1D1D1F] font-sans`}
         >
-          {children}
+          <I18nProvider>
+            {children}
+          </I18nProvider>
+          <CookieBanner />
         </body>
       </html>
     </ClerkProvider>

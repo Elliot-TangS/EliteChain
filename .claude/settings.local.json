@@ -11,7 +11,27 @@
       "WebFetch(domain:learnyourway.withgoogle.com)",
       "Bash(npx:*)",
       "Bash(uipro init:*)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(python skills/ui-ux-pro-max/scripts/search.py \"education SaaS dashboard minimal apple\" --design-system -p \"EliteChain\" 2>&1 | head -80)",
+      "Bash(where py:*)",
+      "Bash(where python3.12)",
+      "Bash(ls /c/Python*/python.exe)",
+      "Read(//c/Users/haiwe/AppData/Local/Programs/**)",
+      "mcp__ide__getDiagnostics",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(where python:*)",
+      "Bash(py:*)",
+      "Bash(/c/Users/haiwe/AppData/Local/Microsoft/WindowsApps/python.exe --version)",
+      "Bash(which:*)",
+      "Bash(/c/Users/haiwe/AppData/Local/Microsoft/WindowsApps/python3.exe --version)",
+      "WebFetch(domain:www.relume.io)",
+      "WebFetch(domain:www.framer.com)",
+      "Bash(ls:*)",
+      "WebFetch(domain:stripe.com)",
+      "WebFetch(domain:linear.app)",
+      "Bash(cd:*)",
+      "Bash(pip install:*)"
     ]
   }
 }

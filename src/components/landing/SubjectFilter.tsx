@@ -28,8 +28,8 @@ export default function SubjectFilter() {
           onClick={() => setActive(subject)}
           className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
             active === subject
-              ? "bg-[#333333] text-white shadow-sm"
-              : "bg-[#F3F4F6] text-[#4B5563] hover:bg-gray-200"
+              ? "bg-white text-[#0A0A0B]"
+              : "bg-white/[0.06] text-white/50 hover:text-white/80 hover:bg-white/[0.1] border border-white/[0.06]"
           }`}
         >
           {subject}

@@ -1,0 +1,182 @@
+{
+  "segments": [
+    {
+      "slide_index": 0,
+      "audio_url": "/demo-audio/slide-0.wav",
+      "duration": 23851,
+      "word_timestamps": [
+        {
+          "segment_id": "s0-n0",
+          "start": 0,
+          "end": 7506
+        },
+        {
+          "segment_id": "s0-n1",
+          "start": 7506,
+          "end": 15511
+        },
+        {
+          "segment_id": "s0-n2",
+          "start": 15511,
+          "end": 23851
+        }
+      ]
+    },
+    {
+      "slide_index": 1,
+      "audio_url": "/demo-audio/slide-1.wav",
+      "duration": 25531,
+      "word_timestamps": [
+        {
+          "segment_id": "s1-n0",
+          "start": 0,
+          "end": 7197
+        },
+        {
+          "segment_id": "s1-n1",
+          "start": 7197,
+          "end": 16621
+        },
+        {
+          "segment_id": "s1-n2",
+          "start": 16621,
+          "end": 25531
+        }
+      ]
+    },
+    {
+      "slide_index": 2,
+      "audio_url": "/demo-audio/slide-2.wav",
+      "duration": 24011,
+      "word_timestamps": [
+        {
+          "segment_id": "s2-n0",
+          "start": 0,
+          "end": 7633
+        },
+        {
+          "segment_id": "s2-n1",
+          "start": 7633,
+          "end": 15583
+        },
+        {
+          "segment_id": "s2-n2",
+          "start": 15583,
+          "end": 24011
+        }
+      ]
+    },
+    {
+      "slide_index": 3,
+      "audio_url": "/demo-audio/slide-3.wav",
+      "duration": 24971,
+      "word_timestamps": [
+        {
+          "segment_id": "s3-n0",
+          "start": 0,
+          "end": 8112
+        },
+        {
+          "segment_id": "s3-n1",
+          "start": 8112,
+          "end": 16700
+        },
+        {
+          "segment_id": "s3-n2",
+          "start": 16700,
+          "end": 24971
+        }
+      ]
+    },
+    {
+      "slide_index": 4,
+      "audio_url": "/demo-audio/slide-4.wav",
+      "duration": 27051,
+      "word_timestamps": [
+        {
+          "segment_id": "s4-n0",
+          "start": 0,
+          "end": 8443
+        },
+        {
+          "segment_id": "s4-n1",
+          "start": 8443,
+          "end": 17575
+        },
+        {
+          "segment_id": "s4-n2",
+          "start": 17575,
+          "end": 27051
+        }
+      ]
+    },
+    {
+      "slide_index": 5,
+      "audio_url": "/demo-audio/slide-5.wav",
+      "duration": 23611,
+      "word_timestamps": [
+        {
+          "segment_id": "s5-n0",
+          "start": 0,
+          "end": 8025
+        },
+        {
+          "segment_id": "s5-n1",
+          "start": 8025,
+          "end": 15741
+        },
+        {
+          "segment_id": "s5-n2",
+          "start": 15741,
+          "end": 23611
+        }
+      ]
+    },
+    {
+      "slide_index": 6,
+      "audio_url": "/demo-audio/slide-6.wav",
+      "duration": 25291,
+      "word_timestamps": [
+        {
+          "segment_id": "s6-n0",
+          "start": 0,
+          "end": 8538
+        },
+        {
+          "segment_id": "s6-n1",
+          "start": 8538,
+          "end": 16592
+        },
+        {
+          "segment_id": "s6-n2",
+          "start": 16592,
+          "end": 25291
+        }
+      ]
+    },
+    {
+      "slide_index": 7,
+      "audio_url": "/demo-audio/slide-7.wav",
+      "duration": 23371,
+      "word_timestamps": [
+        {
+          "segment_id": "s7-n0",
+          "start": 0,
+          "end": 7534
+        },
+        {
+          "segment_id": "s7-n1",
+          "start": 7534,
+          "end": 15529
+        },
+        {
+          "segment_id": "s7-n2",
+          "start": 15529,
+          "end": 23371
+        }
+      ]
+    }
+  ],
+  "full_audio_url": "",
+  "full_duration": 197688
+}

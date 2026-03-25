@@ -3,12 +3,15 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
+import InterestPicker from "@/components/ui/InterestPicker";
+import { flattenInterestCategories } from "@/lib/interests";
 
 export interface KYSData {
   education_level: string;
   learning_goal: string;
   preferred_modes: string[];
   interests: string[];
+  interest_categories: Record<string, string[]>;
   prior_knowledge: string;
 }
 
@@ -20,32 +23,15 @@ interface KYSModalProps {
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
-const INTEREST_TAGS = [
-  { id: "soccer", label: "Soccer", emoji: "⚽" },
-  { id: "basketball", label: "Basketball", emoji: "🏀" },
-  { id: "gaming", label: "Gaming", emoji: "🎮" },
-  { id: "music", label: "Music", emoji: "🎵" },
-  { id: "movies", label: "Movies", emoji: "🎬" },
-  { id: "cooking", label: "Cooking", emoji: "🍳" },
-  { id: "tech", label: "Technology", emoji: "💻" },
-  { id: "social", label: "Social Media", emoji: "📱" },
-  { id: "travel", label: "Travel", emoji: "✈️" },
-  { id: "business", label: "Business", emoji: "💰" },
-  { id: "art", label: "Art", emoji: "🎨" },
-  { id: "fiction", label: "Fiction Books", emoji: "📚" },
-  { id: "science", label: "Science", emoji: "🔬" },
-  { id: "fitness", label: "Fitness", emoji: "🏋️" },
-  { id: "animals", label: "Animals", emoji: "🐾" },
-];
-
 export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSModalProps) {
   const [currentStep, setCurrentStep] = useState<Step>(isInitialProfile ? 1 : 5);
-  
+
   const [data, setData] = useState<KYSData>({
     education_level: "",
     learning_goal: "",
     preferred_modes: [],
     interests: [],
+    interest_categories: {},
     prior_knowledge: "",
   });
 
@@ -87,7 +73,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
       case 1: return !!data.education_level;
       case 2: return !!data.learning_goal;
       case 3: return data.preferred_modes.length > 0;
-      case 4: return data.interests.length > 0;
+      case 4: return Object.values(data.interest_categories).some((arr) => arr.length > 0);
       case 5: return !!data.prior_knowledge;
       default: return false;
     }
@@ -100,7 +86,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-[#FFFAF5] flex flex-col font-sans overflow-hidden">
+    <div className="fixed inset-0 z-[100] flex flex-col font-sans overflow-hidden" style={{ background: "var(--a-bg)" }}>
       
       {/* Top Progress Bar */}
       <div className="w-full pt-12 pb-6 flex justify-center items-center gap-3">
@@ -108,9 +94,10 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
           <div 
             key={i} 
             className={`w-2.5 h-2.5 rounded-full transition-colors duration-300 ${
-              i + 1 === displayStep ? "bg-brand-coral-500 scale-125" : 
-              i + 1 < displayStep ? "bg-brand-coral-300" : "bg-gray-200"
+              i + 1 === displayStep ? "bg-indigo-500 scale-125" :
+              i + 1 < displayStep ? "bg-indigo-300" : ""
             }`}
+            style={i + 1 > displayStep ? { background: "var(--a-border-strong)" } : undefined}
           />
         ))}
       </div>
@@ -132,7 +119,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
             {currentStep === 1 && (
               <div className="w-full flex flex-col items-center">
                 <div className="text-4xl mb-4">🎓</div>
-                <h2 className="text-3xl font-display font-bold text-gray-900 mb-8 text-center">What best describes you?</h2>
+                <h2 className="text-3xl font-display font-bold text-[var(--a-text)] mb-8 text-center">What best describes you?</h2>
                 
                 <div className="w-full flex gap-3 flex-col">
                   {[
@@ -146,14 +133,14 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
                       key={opt.id}
                       onClick={() => updateData("education_level", opt.id)}
                       className={`w-full p-5 rounded-2xl border-2 flex items-center gap-4 text-left transition-all ${
-                        data.education_level === opt.id 
-                          ? "border-brand-coral-500 bg-[#FFF0EB] shadow-sm transform scale-[1.02]" 
-                          : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                        data.education_level === opt.id
+                          ? "border-indigo-400 bg-indigo-50"
+                          : "border-[var(--a-border)] bg-[var(--a-bg-card)] hover:border-[var(--a-border-strong)]"
                       }`}
                     >
                       <span className="text-3xl">{opt.icon}</span>
-                      <span className="text-lg font-bold text-gray-800">{opt.label}</span>
-                      {data.education_level === opt.id && <Check className="ml-auto text-brand-coral-500 w-6 h-6" />}
+                      <span className="text-lg font-bold text-[var(--a-text)]">{opt.label}</span>
+                      {data.education_level === opt.id && <Check className="ml-auto text-indigo-500 w-6 h-6" />}
                     </button>
                   ))}
                 </div>
@@ -164,7 +151,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
             {currentStep === 2 && (
               <div className="w-full flex flex-col items-center">
                 <div className="text-4xl mb-4">🎯</div>
-                <h2 className="text-3xl font-display font-bold text-gray-900 mb-8 text-center">What&apos;s your goal with this document?</h2>
+                <h2 className="text-3xl font-display font-bold text-[var(--a-text)] mb-8 text-center">What&apos;s your goal with this document?</h2>
                 
                 <div className="w-full flex gap-3 flex-col">
                   {[
@@ -177,17 +164,17 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
                       key={opt.id}
                       onClick={() => updateData("learning_goal", opt.id)}
                       className={`w-full p-5 rounded-2xl border-2 flex items-center gap-4 text-left transition-all ${
-                        data.learning_goal === opt.id 
-                          ? "border-brand-coral-500 bg-[#FFF0EB] shadow-sm transform scale-[1.02]" 
-                          : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                        data.learning_goal === opt.id
+                          ? "border-indigo-400 bg-indigo-50"
+                          : "border-[var(--a-border)] bg-[var(--a-bg-card)] hover:border-[var(--a-border-strong)]"
                       }`}
                     >
                       <span className="text-3xl">{opt.icon}</span>
                       <div className="flex flex-col">
-                        <span className="text-lg font-bold text-gray-800 leading-tight">{opt.label}</span>
-                        <span className="text-sm text-gray-500 mt-1">{opt.desc}</span>
+                        <span className="text-lg font-bold text-[var(--a-text)] leading-tight">{opt.label}</span>
+                        <span className="text-sm text-[var(--a-text2)] mt-1">{opt.desc}</span>
                       </div>
-                      {data.learning_goal === opt.id && <Check className="ml-auto text-brand-coral-500 w-6 h-6" />}
+                      {data.learning_goal === opt.id && <Check className="ml-auto text-indigo-500 w-6 h-6" />}
                     </button>
                   ))}
                 </div>
@@ -198,8 +185,8 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
             {currentStep === 3 && (
               <div className="w-full flex flex-col items-center">
                 <div className="text-4xl mb-4">🧠</div>
-                <h2 className="text-3xl font-display font-bold text-gray-900 mb-2 text-center">How do you prefer to learn?</h2>
-                <p className="text-gray-500 mb-8 font-medium">Select all that apply.</p>
+                <h2 className="text-3xl font-display font-bold text-[var(--a-text)] mb-2 text-center">How do you prefer to learn?</h2>
+                <p className="text-[var(--a-text2)] mb-8 font-medium">Select all that apply.</p>
                 
                 <div className="w-full grid grid-cols-2 gap-4">
                   {[
@@ -214,15 +201,15 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
                         key={opt.id}
                         onClick={() => toggleArrayItem("preferred_modes", opt.id)}
                         className={`w-full p-6 rounded-2xl border-2 flex flex-col items-center gap-3 text-center transition-all ${
-                          isSelected 
-                            ? "border-brand-coral-500 bg-[#FFF0EB] shadow-sm transform scale-[1.02]" 
-                            : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                          isSelected
+                          ? "border-indigo-400 bg-indigo-50"
+                          : "border-[var(--a-border)] bg-[var(--a-bg-card)] hover:border-[var(--a-border-strong)]"
                         }`}
                       >
                         <span className="text-4xl mb-1">{opt.icon}</span>
-                        <span className="text-[15px] font-bold text-gray-800 leading-tight">{opt.label}</span>
+                        <span className="text-[15px] font-bold text-[var(--a-text)] leading-tight">{opt.label}</span>
                         {isSelected && (
-                          <div className="absolute top-3 right-3 bg-brand-coral-500 rounded-full p-0.5">
+                          <div className="absolute top-3 right-3 bg-indigo-500 rounded-full p-0.5">
                             <Check className="text-white w-4 h-4" />
                           </div>
                         )}
@@ -237,27 +224,20 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
             {currentStep === 4 && (
               <div className="w-full flex flex-col items-center">
                 <div className="text-4xl mb-4">💡</div>
-                <h2 className="text-3xl font-display font-bold text-gray-900 mb-2 text-center">What are your interests?</h2>
-                <p className="text-gray-500 mb-8 font-medium text-center">We&apos;ll use these to make examples and analogies just for you.</p>
-                
-                <div className="flex flex-wrap justify-center gap-3 max-w-[90%]">
-                  {INTEREST_TAGS.map((tag) => {
-                    const isSelected = data.interests.includes(tag.id);
-                    return (
-                      <button
-                        key={tag.id}
-                        onClick={() => toggleArrayItem("interests", tag.id)}
-                        className={`px-4 py-2.5 rounded-full border-2 text-[15px] font-bold transition-all flex items-center gap-2 ${
-                          isSelected 
-                            ? "border-brand-coral-500 bg-[#FFF0EB] text-brand-coral-700 shadow-sm transform scale-105" 
-                            : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300"
-                        }`}
-                      >
-                        <span>{tag.emoji}</span>
-                        {tag.label}
-                      </button>
-                    )
-                  })}
+                <h2 className="text-3xl font-display font-bold text-[var(--a-text)] mb-2 text-center">What are your interests?</h2>
+                <p className="text-[var(--a-text2)] mb-8 font-medium text-center">We&apos;ll use these to make examples and analogies just for you.</p>
+
+                <div className="w-full max-h-[50vh] overflow-y-auto pr-1">
+                  <InterestPicker
+                    value={data.interest_categories}
+                    onChange={(categories) => {
+                      setData((prev) => ({
+                        ...prev,
+                        interest_categories: categories,
+                        interests: flattenInterestCategories(categories),
+                      }));
+                    }}
+                  />
                 </div>
               </div>
             )}
@@ -266,8 +246,8 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
             {currentStep === 5 && (
               <div className="w-full flex flex-col items-center">
                 <div className="text-4xl mb-4">🔍</div>
-                <h2 className="text-3xl font-display font-bold text-gray-900 mb-2 text-center">How well do you know this topic?</h2>
-                <p className="text-gray-500 mb-8 font-medium text-center">Helps us decide whether to skip the basics.</p>
+                <h2 className="text-3xl font-display font-bold text-[var(--a-text)] mb-2 text-center">How well do you know this topic?</h2>
+                <p className="text-[var(--a-text2)] mb-8 font-medium text-center">Helps us decide whether to skip the basics.</p>
                 
                 <div className="w-full flex gap-3 flex-col">
                   {[
@@ -279,17 +259,17 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
                       key={opt.id}
                       onClick={() => updateData("prior_knowledge", opt.id)}
                       className={`w-full p-5 rounded-2xl border-2 flex items-center gap-4 text-left transition-all ${
-                        data.prior_knowledge === opt.id 
-                          ? "border-brand-coral-500 bg-[#FFF0EB] shadow-sm transform scale-[1.02]" 
-                          : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                        data.prior_knowledge === opt.id
+                          ? "border-indigo-400 bg-indigo-50"
+                          : "border-[var(--a-border)] bg-[var(--a-bg-card)] hover:border-[var(--a-border-strong)]"
                       }`}
                     >
                       <span className="text-3xl">{opt.icon}</span>
                       <div className="flex flex-col">
-                        <span className="text-lg font-bold text-gray-800 leading-tight">{opt.label}</span>
-                        <span className="text-sm text-gray-500 mt-1">{opt.desc}</span>
+                        <span className="text-lg font-bold text-[var(--a-text)] leading-tight">{opt.label}</span>
+                        <span className="text-sm text-[var(--a-text2)] mt-1">{opt.desc}</span>
                       </div>
-                      {data.prior_knowledge === opt.id && <Check className="ml-auto text-brand-coral-500 w-6 h-6" />}
+                      {data.prior_knowledge === opt.id && <Check className="ml-auto text-indigo-500 w-6 h-6" />}
                     </button>
                   ))}
                 </div>
@@ -308,7 +288,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
           {(currentStep > 1 && !(!isInitialProfile && currentStep === 5)) && (
             <button 
               onClick={handleBack}
-              className="flex items-center gap-2 text-gray-400 hover:text-gray-700 font-bold transition-colors"
+              className="flex items-center gap-2 text-[var(--a-text3)] hover:text-[var(--a-text)] font-bold transition-colors"
             >
               <ArrowLeft className="w-5 h-5" /> Back
             </button>
@@ -318,7 +298,7 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
         {/* Skip Container (Absolute centered if needed, or flex layout tweak) */}
         <button 
           onClick={onSkip}
-          className="text-gray-400 hover:text-gray-600 font-medium text-sm transition-colors absolute left-1/2 -translate-x-1/2 bottom-8 mb-[-12px] underline-offset-4 hover:underline"
+          className="text-[var(--a-text3)] hover:text-[var(--a-text2)] font-medium text-sm transition-colors absolute left-1/2 -translate-x-1/2 bottom-8 mb-[-12px] underline-offset-4 hover:underline"
         >
           Skip for now
         </button>
@@ -327,11 +307,15 @@ export default function KYSModal({ onComplete, onSkip, isInitialProfile }: KYSMo
         <button
           onClick={handleNext}
           disabled={!isStepValid()}
-          className={`px-8 py-3.5 rounded-full font-bold text-lg transition-all shadow-md ${
+          className={`px-8 py-3.5 rounded-full font-bold text-lg transition-all ${
             isStepValid()
-              ? "bg-brand-coral-500 text-white hover:bg-brand-coral-600 hover:shadow-lg transform active:scale-95"
-              : "bg-gray-200 text-gray-400 cursor-not-allowed"
+              ? "active:scale-95"
+              : "cursor-not-allowed"
           }`}
+          style={isStepValid()
+            ? { background: "var(--a-text)", color: "var(--a-bg)" }
+            : { background: "var(--a-border)", color: "var(--a-text3)" }
+          }
         >
           {currentStep === 5 ? "Start Learning 🚀" : "Next \u2192"}
         </button>

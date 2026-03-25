@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { playFlip, playComplete } from "@/lib/game-sounds";
 import type { TapToReveal as TapToRevealData } from "@/types/immersive-content";
 
 interface TapToRevealProps {
@@ -17,24 +18,24 @@ export default function TapToReveal({ data, onComplete }: TapToRevealProps) {
     setFlipped((prev) => {
       const next = new Set(prev);
       if (next.has(index)) next.delete(index);
-      else next.add(index);
+      else { next.add(index); playFlip(); }
       return next;
     });
   };
 
   const allFlipped = flipped.size === data.cards.length;
 
-  // Fire onComplete outside of render cycle
   useEffect(() => {
     if (allFlipped && !completed) {
       setCompleted(true);
+      playComplete();
       onComplete?.();
     }
   }, [allFlipped, completed, onComplete]);
 
   return (
-    <div className="my-8 bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl border border-orange-100 p-6">
-      <p className="text-sm font-bold text-gray-700 mb-5 flex items-center gap-2">
+    <div className="my-8 rounded-2xl p-6 transition-colors duration-300" style={{ background: "var(--l-game-bg)", border: "1px solid var(--l-game-border)" }}>
+      <p className="text-sm font-bold mb-5 flex items-center gap-2" style={{ color: "var(--l-text)" }}>
         📌 {data.prompt}
       </p>
 
@@ -56,21 +57,21 @@ export default function TapToReveal({ data, onComplete }: TapToRevealProps) {
               >
                 {/* Front */}
                 <div
-                  className="absolute inset-0 bg-white rounded-xl border-2 border-gray-200 flex flex-col items-center justify-center gap-2 shadow-sm hover:shadow-md hover:border-brand-coral-300 transition-all"
-                  style={{ backfaceVisibility: "hidden" }}
+                  className="absolute inset-0 rounded-xl border flex flex-col items-center justify-center gap-2 hover:border-[var(--l-border-strong)] transition-all"
+                  style={{ backfaceVisibility: "hidden", background: "var(--l-game-card)", borderColor: "var(--l-game-card-border)" }}
                 >
                   <span className="text-3xl">{card.emoji}</span>
-                  <span className="text-sm font-bold text-gray-800 text-center px-2">{card.front}</span>
-                  <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">Tap to flip</span>
+                  <span className="text-sm font-bold text-center px-2" style={{ color: "var(--l-text)" }}>{card.front}</span>
+                  <span className="text-[10px] font-medium uppercase tracking-wider" style={{ color: "var(--l-text4)" }}>Tap to flip</span>
                 </div>
 
                 {/* Back */}
                 <div
-                  className="absolute inset-0 bg-emerald-50 rounded-xl border-2 border-emerald-200 flex flex-col items-center justify-center p-3 shadow-sm"
-                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                  className="absolute inset-0 rounded-xl border flex flex-col items-center justify-center p-3"
+                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)", background: "var(--l-correct-bg)", borderColor: "var(--l-correct-border)" }}
                 >
-                  <span className="text-xs font-bold text-emerald-700 mb-1">✅</span>
-                  <p className="text-sm text-emerald-900 text-center leading-snug font-medium">{card.back}</p>
+                  <span className="text-xs font-bold mb-1" style={{ color: "var(--l-correct-text)" }}>✅</span>
+                  <p className="text-sm text-center leading-snug font-medium" style={{ color: "var(--l-correct-text)" }}>{card.back}</p>
                 </div>
               </motion.div>
             </div>
@@ -78,18 +79,14 @@ export default function TapToReveal({ data, onComplete }: TapToRevealProps) {
         })}
       </div>
 
-      {/* Progress */}
-      <div className="flex items-center justify-between text-xs font-medium text-gray-500">
-        <span>
-          {flipped.size}/{data.cards.length} revealed
-        </span>
+      <div className="flex items-center justify-between text-xs font-medium" style={{ color: "var(--l-text3)" }}>
+        <span>{flipped.size}/{data.cards.length} revealed</span>
         <div className="flex gap-1.5">
           {data.cards.map((_, i) => (
             <div
               key={i}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                flipped.has(i) ? "bg-emerald-500" : "bg-gray-200"
-              }`}
+              className={`w-2 h-2 rounded-full transition-colors`}
+              style={{ background: flipped.has(i) ? "var(--l-correct-text)" : "var(--l-game-card)" }}
             />
           ))}
         </div>
@@ -99,7 +96,7 @@ export default function TapToReveal({ data, onComplete }: TapToRevealProps) {
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center text-sm font-bold text-emerald-600 mt-4"
+          className="text-center text-sm font-bold mt-4" style={{ color: "var(--l-correct-text)" }}
         >
           🎉 All cards revealed! Keep reading ↓
         </motion.p>

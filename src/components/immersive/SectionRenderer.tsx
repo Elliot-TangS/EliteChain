@@ -17,16 +17,16 @@ export default function SectionRenderer({ section, onStartQuiz, pageImages }: Se
   return (
     <div className="mb-16">
       {/* Section title */}
-      <h2 className="font-display font-bold text-2xl md:text-3xl text-text-dark mb-6">
+      <h2 className="font-display font-bold text-2xl md:text-3xl mb-6" style={{ color: "var(--l-text)" }}>
         {section.title}
       </h2>
 
       {/* Learning objectives */}
-      <div className="bg-orange-50/50 rounded-xl p-5 mb-8 border border-orange-100">
-        <p className="text-sm font-semibold text-text-gray mb-3">
+      <div className="rounded-xl p-5 mb-8" style={{ background: "var(--l-bg-card)", border: "1px solid var(--l-border-strong)" }}>
+        <p className="text-sm font-semibold mb-3" style={{ color: "var(--l-text2)" }}>
           After this section, you&apos;ll be able to:
         </p>
-        <ul className="list-none text-sm text-text-dark space-y-2">
+        <ul className="list-none text-sm space-y-2" style={{ color: "var(--l-text)" }}>
           {section.learning_objectives.map((obj, i) => (
             <li key={i} className="flex items-start gap-2">
               <span className="text-brand-coral-500 mt-0.5">✦</span>

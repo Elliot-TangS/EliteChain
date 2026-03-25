@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 export interface CourseData {
   id: string;
@@ -11,37 +12,49 @@ export interface CourseData {
   iconBg: string;
 }
 
+const accentColors: Record<string, string> = {
+  Economics: "bg-blue-400",
+  History: "bg-orange-400",
+  Sociology: "bg-purple-400",
+  Biology: "bg-green-400",
+  ELA: "bg-cyan-400",
+  Chemistry: "bg-red-400",
+  Astronomy: "bg-yellow-400",
+  "Computer Science": "bg-slate-400",
+  Philosophy: "bg-amber-400",
+  Psychology: "bg-rose-400",
+  Health: "bg-emerald-400",
+};
+
 export default function CourseCard({ course }: { course: CourseData }) {
+  const accent = accentColors[course.subject] || "bg-indigo-400";
+
   return (
     <motion.div
-      className="bg-white border border-brand-coral-500 rounded-[24px] pt-6 flex flex-col justify-between min-h-[320px] cursor-pointer overflow-hidden shadow-sm"
-      whileHover={{ y: -6, boxShadow: "0 12px 30px rgba(0,0,0,0.08)" }}
-      transition={{ duration: 0.3 }}
-      initial={{ opacity: 0, y: 20 }}
+      className="group relative bg-white/[0.04] rounded-2xl overflow-hidden border border-white/[0.06] cursor-pointer flex flex-col min-h-[200px]"
+      whileHover={{ y: -3, backgroundColor: "rgba(255,255,255,0.07)" }}
+      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      <div className="flex flex-col gap-2 px-6">
-        {/* Subject Badge */}
-        <div className="flex items-center gap-1.5 text-brand-coral-500">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-          <span className="text-[12px] font-semibold tracking-wide">
+      {/* Accent bar */}
+      <div className={`w-full h-[2px] ${accent}`} />
+
+      <div className="flex flex-col flex-1 p-5">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-xs font-medium text-white/40 uppercase tracking-wider">
             {course.subject}
           </span>
+          <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-white/60 transition-colors" />
         </div>
-        
-        {/* Title */}
-        <h3 className="font-display font-bold text-[18px] text-text-dark mt-1 leading-snug">
+
+        <h3 className="font-display font-semibold text-[15px] text-white/90 leading-snug flex-1">
           {course.title}
         </h3>
-      </div>
-      
-      {/* Decorative Bottom Illustration Placeholder */}
-      <div className={`w-full h-[160px] ${course.iconBg} mt-8 relative flex items-center justify-center`}>
-         {/* Simple abstract shapes instead of actual images for now */}
-         <div className={`absolute bottom-0 w-3/4 h-3/4 rounded-t-full opacity-20 ${course.colorClass}`}></div>
-         <div className={`absolute bottom-[-10px] w-1/2 h-1/2 rounded-full opacity-40 ${course.colorClass}`}></div>
+
+        <div className="mt-4 pt-3 border-t border-white/[0.06]">
+          <span className="text-xs text-white/30 font-medium">Course</span>
+        </div>
       </div>
     </motion.div>
   );

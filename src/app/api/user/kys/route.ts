@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { flattenInterestCategories } from "@/lib/interests";
 
 export async function GET() {
   const { userId } = await auth();
@@ -40,6 +41,11 @@ export async function PUT(request: Request) {
   try {
     const body = await request.json();
 
+    // If interest_categories is provided, derive flat interests[] for backward compat
+    if (body.interest_categories) {
+      body.interests = flattenInterestCategories(body.interest_categories);
+    }
+
     const { data, error } = await supabase
       .from("kys_profiles")
       .upsert({
@@ -47,7 +53,7 @@ export async function PUT(request: Request) {
         ...body,
         completed: true,
         updated_at: new Date().toISOString()
-      })
+      }, { onConflict: "user_id" })
       .select()
       .single();
 
@@ -55,6 +61,7 @@ export async function PUT(request: Request) {
 
     return NextResponse.json({ kys: data });
   } catch (error) {
+    console.error("[KYS PUT] error:", error);
     return NextResponse.json({ error: "Failed to save KYS profile" }, { status: 500 });
   }
 }

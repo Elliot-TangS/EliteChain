@@ -1,0 +1,125 @@
+src/components/immersive/games/PixelRunnerGame.tsx(215,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(219,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(226,25): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/PixelRunnerGame.tsx(229,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(233,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(237,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(238,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(239,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(240,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(243,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(246,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(261,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(262,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(263,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(271,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(272,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(273,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(274,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(275,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(276,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(277,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(278,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(279,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(280,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(281,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(282,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(283,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(286,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(287,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(288,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(289,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(290,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(295,26): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/PixelRunnerGame.tsx(298,21): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/PixelRunnerGame.tsx(301,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(302,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(304,21): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/PixelRunnerGame.tsx(305,21): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/PixelRunnerGame.tsx(309,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(310,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(313,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(314,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(315,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(316,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(317,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(318,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(324,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(325,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(326,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(327,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/PixelRunnerGame.tsx(329,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(243,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(247,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(254,25): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/WordMeteorGame.tsx(257,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(262,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(266,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(267,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(268,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(269,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(270,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(271,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(272,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(273,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(276,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(277,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(278,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(279,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(288,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(289,27): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(292,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(293,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(294,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(297,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(298,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(299,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(309,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(310,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(311,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(312,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(318,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(319,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(320,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(321,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(322,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(323,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(324,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(325,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(326,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(327,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(328,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(329,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(332,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(333,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(334,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(335,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(336,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(338,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(342,21): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/WordMeteorGame.tsx(345,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(346,7): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(348,21): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/WordMeteorGame.tsx(350,9): error TS2345: Argument of type 'CanvasRenderingContext2D | null' is not assignable to parameter of type 'CanvasRenderingContext2D'.
+  Type 'null' is not assignable to type 'CanvasRenderingContext2D'.
+src/components/immersive/games/WordMeteorGame.tsx(360,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(363,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(364,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(365,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(366,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(367,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(368,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(369,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(375,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(376,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(377,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(378,9): error TS18047: 'ctx' is possibly 'null'.
+src/components/immersive/games/WordMeteorGame.tsx(381,7): error TS18047: 'ctx' is possibly 'null'.
